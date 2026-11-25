@@ -24,7 +24,7 @@ A cosa serve: rate limiting su `/checkout` e protezione dai bot (ferma lo script
 ## Altri punti dell'audit ancora aperti
 
 - [x] **Dipendenze con vulnerabilità note**: risolto il 25/11/2026 con `composer update` (`composer audit` pulito). Ripetere `composer audit` ogni tanto e prima di ogni rilascio.
-- [ ] **Iniezione di formule nell'export CSV** (`AdminController::exportCsv`): aggiungere un `'` davanti ai valori che iniziano con `=`, `+`, `-` o `@`.
+- [x] **Iniezione di formule nell'export CSV** (`AdminController::exportCsv`): risolto il 25/11/2026, i valori che iniziano con `=`, `+`, `-`, `@`, tab o a capo hanno un `'` davanti.
 - [ ] **Link dell'ordine condiviso**: chi ha `/checkout/success/{group_code}` può cambiare percorso o sostituire il certificato di tutti i partecipanti dell'ordine. Valutare link personali per biglietto nelle email.
 - [ ] **Download del PDF del biglietto** (`/ticket/{code}/download`): aggiungere un `throttle`.
 - [ ] **Log**: non scrivere `unique_ticket_code` e `group_code`, che funzionano come chiavi d'accesso.

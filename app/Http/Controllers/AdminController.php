@@ -132,7 +132,11 @@ class AdminController extends Controller
 
                 // ECCO LA MAGIA: Applichiamo il maiuscolo a tutti gli elementi della riga in un colpo solo
                 $uppercaseRow = array_map(function($value) {
-                    return mb_strtoupper((string)$value, 'UTF-8');
+                    $value = mb_strtoupper((string)$value, 'UTF-8');
+
+                    // Un valore che inizia con = + - @ (o tab / a capo) Excel lo esegue come formula:
+                    // l'apostrofo davanti lo fa leggere come testo
+                    return preg_match('/^[=+\-@\t\r]/', $value) ? "'" . $value : $value;
                 }, $rowData);
 
                 // Scriviamo la riga maiuscola nel CSV
