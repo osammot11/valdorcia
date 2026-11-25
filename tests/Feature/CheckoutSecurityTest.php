@@ -115,6 +115,15 @@ class CheckoutSecurityTest extends TestCase
         $this->assertSame(0, Registration::takenByRoute()['saporito']);
     }
 
+    public function test_guessing_ticket_codes_is_blocked_after_thirty_attempts_per_minute(): void
+    {
+        for ($i = 0; $i < 30; $i++) {
+            $this->get("/ticket/TKT_GUESS{$i}/download")->assertNotFound();
+        }
+
+        $this->get('/ticket/TKT_GUESS99/download')->assertStatus(429);
+    }
+
     public function test_login_is_blocked_after_five_failed_attempts_per_minute(): void
     {
         for ($i = 0; $i < 5; $i++) {

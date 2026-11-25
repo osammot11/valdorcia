@@ -30,7 +30,9 @@ Route::post('/ordine/{order}/biglietto/{ticket}/certificato', [\App\Http\Control
     ->name('certificate.update');
 
 // Rotta per il download on-demand del singolo biglietto PDF (GET)
-Route::get('/ticket/{unique_code}/download', [CheckoutController::class, 'downloadTicket'])->name('ticket.download');
+Route::get('/ticket/{unique_code}/download', [CheckoutController::class, 'downloadTicket'])
+    ->middleware('throttle:30,1') // basta per un gruppo di 20, frena chi prova codici a caso
+    ->name('ticket.download');
 
 Route::get('/iscrizione', function (\Illuminate\Http\Request $request) {
     // Percorso scelto dai pulsanti di home e Percorsi (?percorso=goloso), se valido
