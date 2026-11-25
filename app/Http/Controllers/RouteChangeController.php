@@ -75,7 +75,7 @@ class RouteChangeController extends Controller
             return back()->withErrors(['route_choice' => $e->getMessage()]);
         }
 
-        Log::info('Percorso cambiato dall\'iscritto', ['ticket' => $ticket->unique_ticket_code, 'from' => $previous, 'to' => $target]);
+        Log::info('Percorso cambiato dall\'iscritto', ['ticket_id' => $ticket->id, 'from' => $previous, 'to' => $target]);
         SendTicketEmail::dispatch($ticket, $previous);
 
         return redirect()

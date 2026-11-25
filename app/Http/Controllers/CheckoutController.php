@@ -149,7 +149,6 @@ class CheckoutController extends Controller
             $order->update(['status' => 'payment_error']);
             Log::error('Errore avvio pagamento', [
                 'order_id' => $order->id,
-                'group_code' => $order->group_code,
                 'payment_method' => $order->payment_method,
                 'message' => $e->getMessage(),
             ]);
@@ -217,7 +216,6 @@ class CheckoutController extends Controller
             $order->update(['status' => 'payment_error']);
             Log::error('Errore creazione Payment Intent Stripe', [
                 'order_id' => $order->id,
-                'group_code' => $order->group_code,
                 'message' => $e->getMessage(),
             ]);
 
@@ -252,7 +250,6 @@ class CheckoutController extends Controller
             } catch (Throwable $e) {
                 Log::warning('Payment Intent Stripe non recuperabile, ne creo uno nuovo', [
                     'order_id' => $order->id,
-                    'group_code' => $order->group_code,
                     'stripe_payment_intent_id' => $order->stripe_payment_intent_id,
                     'message' => $e->getMessage(),
                 ]);
@@ -333,7 +330,7 @@ class CheckoutController extends Controller
             // Il token deve essere quello dell'ordine PayPal creato per QUESTO ordine,
             // altrimenti si potrebbe pagare un ordine economico e attivarne uno più caro
             if ($request->query('token') !== $order->paypal_order_id) {
-                Log::warning('Token PayPal che non corrisponde all\'ordine', ['group_code' => $order->group_code]);
+                Log::warning('Token PayPal che non corrisponde all\'ordine', ['order_id' => $order->id]);
 
                 return redirect()->route('checkout.cancel', ['order' => $order->group_code])->with('error', 'Il pagamento PayPal non corrisponde a questo ordine.');
             }
@@ -351,7 +348,7 @@ class CheckoutController extends Controller
                 && abs((float) $captured['value'] - (float) $order->total_amount) < 0.005;
 
             if (isset($response['status']) && $response['status'] == 'COMPLETED' && ! $amountMatches) {
-                Log::error('Importo PayPal incassato diverso dal totale dell\'ordine', ['group_code' => $order->group_code, 'captured' => $captured]);
+                Log::error('Importo PayPal incassato diverso dal totale dell\'ordine', ['order_id' => $order->id, 'captured' => $captured]);
 
                 return redirect()->route('checkout.cancel', ['order' => $order->group_code])->with('error', 'L\'importo pagato non corrisponde al totale: scrivici indicando il codice ordine.');
             }

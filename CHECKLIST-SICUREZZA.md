@@ -27,6 +27,7 @@ A cosa serve: rate limiting su `/checkout` e protezione dai bot (ferma lo script
 - [x] **Iniezione di formule nell'export CSV** (`AdminController::exportCsv`): risolto il 25/11/2026, i valori che iniziano con `=`, `+`, `-`, `@`, tab o a capo hanno un `'` davanti.
 - [x] **Link dell'ordine condiviso**: rischio accettato il 25/11/2026. Chi ha `/checkout/success/{group_code}` può cambiare percorso o sostituire il certificato di tutti i partecipanti dell'ordine, ma il link arriva solo a chi è iscritto nello stesso ordine (amici, squadra). Se servisse, la soluzione è una pagina personale per biglietto (`/biglietto/{codice}`) linkata nelle email.
 - [x] **Download del PDF del biglietto** (`/ticket/{code}/download`): risolto il 25/11/2026, massimo 30 download al minuto per IP.
-- [ ] **Log**: non scrivere `unique_ticket_code` e `group_code`, che funzionano come chiavi d'accesso.
+- [x] **Log dell'app**: risolto il 25/11/2026, i log di Laravel scrivono l'id di ordine e biglietto invece di `unique_ticket_code` e `group_code`.
+- [ ] **Log di nginx**: gli access log contengono gli URL con i codici (`/checkout/success/WFU_…`, `/ticket/TKT_…/download`). Tenerli per poco tempo (logrotate) e non condividerli.
 - [ ] **Header di sicurezza**: HSTS, `X-Frame-Options` e CSP (anche tramite Cloudflare o nginx).
 - [ ] **Certificati sostituiti**: cancellare il file vecchio quando se ne carica uno nuovo. Sono dati sanitari conservati senza motivo (GDPR).

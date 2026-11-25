@@ -34,7 +34,7 @@ class WebhookController extends Controller
 
             if ($order) {
                 app(OrderPaymentFinalizer::class)->finalize($order);
-                Log::info("Ordine {$orderCode} pagato con successo tramite Webhook Stripe.");
+                Log::info("Ordine pagato con successo tramite Webhook Stripe.", ['order_id' => $order->id]);
             }
         }
 
@@ -49,7 +49,7 @@ class WebhookController extends Controller
 
             if ($order) {
                 app(OrderPaymentFinalizer::class)->finalize($order);
-                Log::info("Ordine {$order->group_code} pagato con successo tramite Payment Intent Stripe.");
+                Log::info("Ordine pagato con successo tramite Payment Intent Stripe.", ['order_id' => $order->id]);
             }
         }
 

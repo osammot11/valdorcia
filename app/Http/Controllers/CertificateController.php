@@ -47,7 +47,7 @@ class CertificateController extends Controller
             'certificate_reminded_at' => null,
         ]);
 
-        Log::info('Certificato caricato dal portale', ['ticket' => $ticket->unique_ticket_code]);
+        Log::info('Certificato caricato dal portale', ['ticket_id' => $ticket->id]);
 
         return redirect()
             ->route('certificate.show', [$order->group_code, $ticket->unique_ticket_code])
