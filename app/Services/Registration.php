@@ -13,7 +13,7 @@ use Illuminate\Support\Collection;
 class Registration
 {
     /** Un ordine non pagato tiene il posto per questo numero di minuti. */
-    public const HOLD_MINUTES = 30;
+    public const HOLD_MINUTES = 15;
 
     public static function today(): Carbon
     {

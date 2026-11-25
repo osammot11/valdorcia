@@ -175,6 +175,15 @@ class CheckoutController extends Controller
             return redirect()->route('checkout.success', ['order_code' => $order->group_code]);
         }
 
+        // PayPal annullato: i posti si liberano subito invece di restare tenuti fino alla scadenza.
+        // Con la carta invece si può riprovare dalla stessa pagina, quindi i posti restano tenuti.
+        if ($order && $order->payment_method === 'paypal' && $order->status === 'pending') {
+            DB::transaction(function () use ($order) {
+                $order->update(['status' => 'cancelled']);
+                $order->tickets()->where('status', 'pending')->update(['status' => 'cancelled']);
+            });
+        }
+
         // Si può riprovare con la carta finché l'ordine tiene ancora i posti
         $canRetry = $order
             && $order->payment_method === 'stripe'
@@ -314,15 +323,39 @@ class CheckoutController extends Controller
             return view('checkout.success', compact('order'));
         }
 
+        // Ordine annullato (posti già liberati): non si incassa più
+        if ($order->status === 'cancelled') {
+            return redirect()->route('checkout.cancel', ['order' => $order->group_code]);
+        }
+
         // --- 2. VERIFICA E CATTURA PAGAMENTO PAYPAL ---
         if ($order->payment_method === 'paypal' && $request->has('token')) {
-            $provider = new PayPalClient;
+            // Il token deve essere quello dell'ordine PayPal creato per QUESTO ordine,
+            // altrimenti si potrebbe pagare un ordine economico e attivarne uno più caro
+            if ($request->query('token') !== $order->paypal_order_id) {
+                Log::warning('Token PayPal che non corrisponde all\'ordine', ['group_code' => $order->group_code]);
+
+                return redirect()->route('checkout.cancel', ['order' => $order->group_code])->with('error', 'Il pagamento PayPal non corrisponde a questo ordine.');
+            }
+
+            $provider = app(PayPalClient::class); // dal container, così i test possono sostituirlo
             $provider->setApiCredentials(config('paypal'));
             $provider->getAccessToken();
             
             // QUESTA È LA RIGA MAGICA CHE PRELEVA EFFETTIVAMENTE I SOLDI
             $response = $provider->capturePaymentOrder($request->query('token'));
             
+            $captured = $response['purchase_units'][0]['payments']['captures'][0]['amount'] ?? null;
+            $amountMatches = $captured
+                && ($captured['currency_code'] ?? null) === 'EUR'
+                && abs((float) $captured['value'] - (float) $order->total_amount) < 0.005;
+
+            if (isset($response['status']) && $response['status'] == 'COMPLETED' && ! $amountMatches) {
+                Log::error('Importo PayPal incassato diverso dal totale dell\'ordine', ['group_code' => $order->group_code, 'captured' => $captured]);
+
+                return redirect()->route('checkout.cancel', ['order' => $order->group_code])->with('error', 'L\'importo pagato non corrisponde al totale: scrivici indicando il codice ordine.');
+            }
+
             if (isset($response['status']) && $response['status'] == 'COMPLETED') {
                 app(OrderPaymentFinalizer::class)->finalize($order);
             } else {

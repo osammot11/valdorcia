@@ -103,7 +103,9 @@ use App\Http\Controllers\AdminController;
 
 // Rotte Pubbliche per il Login
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::post('/login', [AuthController::class, 'login'])
+    ->middleware('throttle:5,1') // al massimo 5 tentativi al minuto per IP
+    ->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 use App\Http\Controllers\WebhookController;

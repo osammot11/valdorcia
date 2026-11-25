@@ -49,7 +49,7 @@
                     @endforeach
                     <li class="seats__total"><span>Totale</span><strong>{{ array_sum($taken) }} <small class="muted">/ {{ config('event.capacity') }}</small></strong></li>
                 </ul>
-                <p class="small muted" style="margin-top: 10px;">Contano pagati, in approvazione e ordini in pagamento da meno di 30 minuti.</p>
+                <p class="small muted" style="margin-top: 10px;">Contano pagati, in approvazione e ordini in pagamento da meno di {{ \App\Services\Registration::HOLD_MINUTES }} minuti.</p>
             </div>
 
             <div class="card">
