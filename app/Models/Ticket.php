@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class Ticket extends Model
 {
@@ -14,6 +16,18 @@ class Ticket extends Model
     protected $casts = [
         'certificate_reminded_at' => 'datetime',
     ];
+
+    protected static function booted(): void
+    {
+        // Certificato sostituito o tolto: il file vecchio è un dato sanitario che non serve più
+        static::updated(function (Ticket $ticket) {
+            $old = $ticket->getOriginal('medical_certificate_path');
+
+            if ($old && $ticket->wasChanged('medical_certificate_path')) {
+                DB::afterCommit(fn () => Storage::disk('local')->delete($old));
+            }
+        });
+    }
 
     // Un biglietto appartiene a un ordine
     public function order()

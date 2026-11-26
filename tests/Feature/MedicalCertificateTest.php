@@ -135,4 +135,30 @@ class MedicalCertificateTest extends TestCase
         $this->assertTrue($ticket->missingCertificate());
         $this->get('/checkout/success/WFU_CERT')->assertOk()->assertSee('Certificato medico da caricare')->assertSee('Carica il certificato');
     }
+
+    public function test_a_replaced_certificate_file_is_deleted(): void
+    {
+        Storage::disk('local')->put('certificates/WFU_CERT/vecchio.pdf', 'pdf');
+        $ticket = $this->ticket('saporito', 'certificates/WFU_CERT/vecchio.pdf');
+
+        $this->post('/ordine/WFU_CERT/biglietto/TKT_CERT1/certificato', [
+            'medical_certificate' => UploadedFile::fake()->create('nuovo.pdf', 300, 'application/pdf'),
+            'truthful_declaration' => '1',
+        ])->assertRedirect();
+
+        Storage::disk('local')->assertMissing('certificates/WFU_CERT/vecchio.pdf');
+        Storage::disk('local')->assertExists($ticket->fresh()->medical_certificate_path);
+    }
+
+    public function test_a_certificate_no_longer_valid_after_a_route_change_is_deleted(): void
+    {
+        Queue::fake();
+        config(['event.online_closes_iso' => '2027-10-14']);
+        Storage::disk('local')->put('certificates/WFU_CERT/non-agonistico.pdf', 'pdf');
+        $this->ticket('frugale', 'certificates/WFU_CERT/non-agonistico.pdf');
+
+        $this->post('/ordine/WFU_CERT/biglietto/TKT_CERT1/percorso', ['route_choice' => 'saporito'])->assertRedirect();
+
+        Storage::disk('local')->assertMissing('certificates/WFU_CERT/non-agonistico.pdf');
+    }
 }

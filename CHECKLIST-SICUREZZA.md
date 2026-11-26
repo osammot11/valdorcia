@@ -29,5 +29,9 @@ A cosa serve: rate limiting su `/checkout` e protezione dai bot (ferma lo script
 - [x] **Download del PDF del biglietto** (`/ticket/{code}/download`): risolto il 25/11/2026, massimo 30 download al minuto per IP.
 - [x] **Log dell'app**: risolto il 25/11/2026, i log di Laravel scrivono l'id di ordine e biglietto invece di `unique_ticket_code` e `group_code`.
 - [ ] **Log di nginx**: gli access log contengono gli URL con i codici (`/checkout/success/WFU_…`, `/ticket/TKT_…/download`). Tenerli per poco tempo (logrotate) e non condividerli.
-- [ ] **Header di sicurezza**: HSTS, `X-Frame-Options` e CSP (anche tramite Cloudflare o nginx).
-- [ ] **Certificati sostituiti**: cancellare il file vecchio quando se ne carica uno nuovo. Sono dati sanitari conservati senza motivo (GDPR).
+- [x] **Header di sicurezza**: risolto il 26/11/2026 con il middleware `SecurityHeaders` (CSP, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS solo su HTTPS). Provati in locale: pagine pubbliche senza violazioni, pagamento Stripe di prova riuscito, finestra 3D Secure caricata.
+- [ ] **Prova 3D Secure completa**: con la carta di test `4000 0025 0000 3155` premere "Complete" e controllare che si arrivi alla pagina di conferma (in locale la prova si è fermata a quel clic).
+- [ ] **CSP più stretta**: oggi serve `'unsafe-inline'` per script e `onclick` scritti nell'HTML. Spostarli in file `.js` permetterebbe di toglierlo e bloccare davvero gli script iniettati.
+- [ ] **Header HSTS**: quando tutto il dominio (sottodomini compresi) è su HTTPS, valutare `includeSubDomains`.
+- [x] **Certificati sostituiti**: risolto il 26/11/2026, il file vecchio si cancella quando il certificato viene sostituito o tolto (dal portale, dal cambio percorso o dall'admin).
+- [ ] **Certificati rimasti**: i file sostituiti prima di questa correzione e quelli dei biglietti eliminati dall'admin restano in `storage/app/private/certificates`. Valutare una pulizia una tantum e quando cancellare tutti i certificati dopo l'evento (GDPR).
