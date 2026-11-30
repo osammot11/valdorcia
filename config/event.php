@@ -41,8 +41,10 @@ return [
     'phone' => '+39 347 053 5638',
     'phone_contact' => 'Mauro',
 
-    'organizer' => 'ASD Team Orso on Bike',
-    'organizer_address' => "Castelnuovo dell'Abate, Montalcino (SI)",
+    // Dallo statuto approvato il 15/01/2026 (materiali-cliente): denominazione completa, forma breve e sede
+    'organizer_legal_name' => 'Team Orso on Bike Associazione Sportiva Dilettantistica',
+    'organizer' => 'Team Orso on Bike ASD',
+    'organizer_address' => "Via Borgo di Mezzo 23, Castelnuovo dell'Abate, 53024 Montalcino (SI)",
     'organizer_vat' => '01365130523',
 
     'social' => [

@@ -14,7 +14,7 @@
             <div class="inner grid-2">
             <div class="card">
                 <h2>Titolare</h2>
-                <p class="top-margin-large">{{ config('event.organizer') }}, {{ config('event.organizer_address') }}, P.IVA e C.F. {{ config('event.organizer_vat') }}. Email <a class="hyperlink" href="mailto:{{ config('event.email') }}">{{ config('event.email') }}</a>.</p>
+                <p class="top-margin-large">{{ config('event.organizer_legal_name') }} (in breve {{ config('event.organizer') }}), con sede in {{ config('event.organizer_address') }}, P.IVA e C.F. {{ config('event.organizer_vat') }}, in persona del legale rappresentante. Email <a class="hyperlink" href="mailto:{{ config('event.email') }}">{{ config('event.email') }}</a>.</p>
             </div>
             <div class="card">
                 <h2>Dati raccolti</h2>

@@ -31,7 +31,7 @@
                     <h2>Organizzatore.</h2>
                 </div>
                 <div>
-                    <p><strong>{{ config('event.organizer') }}</strong><br>{{ config('event.organizer_address') }}<br>P.IVA e C.F. {{ config('event.organizer_vat') }}</p>
+                    <p><strong>{{ config('event.organizer_legal_name') }}</strong><br>{{ config('event.organizer_address') }}<br>P.IVA e C.F. {{ config('event.organizer_vat') }}</p>
                     <p><a class="hyperlink" href="mailto:{{ config('event.email') }}">{{ config('event.email') }}</a> · <a class="hyperlink" href="tel:{{ str_replace(' ', '', config('event.phone')) }}">{{ config('event.phone') }}</a></p>
                 </div>
             </div>

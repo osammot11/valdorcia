@@ -60,7 +60,7 @@ class PageController extends Controller
         'chi-siamo' => [
             'view' => 'pages.chi-siamo',
             'title' => "Chi siamo | Val d'Orcia Gravel",
-            'description' => "ASD Team Orso on Bike, l'associazione di Montalcino che organizza Val d'Orcia Gravel.",
+            'description' => "Team Orso on Bike ASD, l'associazione di Montalcino che organizza Val d'Orcia Gravel.",
         ],
         'percorsi' => [
             'view' => 'pages.percorsi',

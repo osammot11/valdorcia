@@ -76,9 +76,10 @@
         .notes p, .notes li { color: #5e564a; font-size: 9.5px; }
         .notes ul { margin-left: 12px; }
 
-        .hills { position: absolute; left: 0; bottom: 44px; width: 595px; height: 210px; }
-        .footer { position: absolute; left: 0; bottom: 18px; width: 595px; text-align: center; font-size: 8.5px; letter-spacing: .5px; color: #f3ecdf; }
-        .stripe { position: absolute; left: 0; bottom: 0; width: 595px; height: 46px; background: #a9501f; }
+        /* In punti: la pagina A4 è larga 595pt (595px in DomPDF sono solo 446pt) */
+        .hills { position: absolute; left: 0; bottom: 34pt; width: 595pt; height: 210pt; }
+        .footer { position: absolute; left: 0; bottom: 10pt; width: 595pt; text-align: center; font-size: 8.5px; line-height: 1.5; letter-spacing: .5px; color: #f3ecdf; }
+        .stripe { position: absolute; left: 0; bottom: 0; width: 595pt; height: 36pt; background: #a9501f; }
     </style>
 </head>
 <body>
@@ -202,6 +203,6 @@
 
     <div class="stripe"></div>
     <img class="hills" src="{{ $hillsSrc }}" alt="">
-    <div class="footer">{{ config('event.organizer') }} · {{ config('event.organizer_address') }} · {{ config('event.email') }} · {{ config('event.phone') }}</div>
+    <div class="footer">{{ config('event.organizer') }} · {{ config('event.organizer_address') }}<br>{{ config('event.email') }} · {{ config('event.phone') }}</div>
 </body>
 </html>
