@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  Sorgente dell'immagine di anteprima per i social (public/images/og-image.png, 1200x630).
+  Se cambiano km, date o luogo: aggiornare qui e rigenerare dalla cartella del progetto con
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --hide-scrollbars \
+    --window-size=1200,630 --virtual-time-budget=8000 --screenshot=public/images/og-image.png "file://$PWD/resources/og/og-image.html"
+-->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { position: relative; background: #f3ecdf; color: #221e18; font-family: 'Archivo', sans-serif; }
+  .brand { position: absolute; left: 72px; top: 64px; display: flex; align-items: center; gap: 26px; }
+  .brand img { height: 86px; width: auto; }
+  .brand span { font-size: 21px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #a9501f; }
+  .routes { position: absolute; right: 72px; top: 74px; text-align: right; font-size: 18px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #5e564a; line-height: 1.78; }
+  .routes strong { font-size: 22px; font-weight: 900; color: #221e18; letter-spacing: .08em; }
+  h1 { position: absolute; left: 70px; top: 200px; font-size: 96px; line-height: .88; font-weight: 900; font-stretch: 112%; text-transform: uppercase; letter-spacing: -.01em; }
+  .when { position: absolute; left: 72px; top: 406px; font-size: 26px; font-weight: 700; }
+  .when span { font-weight: 500; color: #5e564a; }
+  svg { position: absolute; left: 0; bottom: 0; }
+</style>
+</head>
+<body>
+  <div class="brand"><img src="../../public/images/valdorcia-gravel/logo-valdorcia-gravel.png" alt=""><span>VI edizione · 2027</span></div>
+  <div class="routes">
+    <div><strong>38</strong> km Frugale</div>
+    <div><strong>70</strong> km Saporito</div>
+    <div><strong>118</strong> km Goloso</div>
+    <div><strong>215</strong> km Luculliano</div>
+  </div>
+  <h1>Val d'Orcia<br>Gravel</h1>
+  <div class="when">16-17 ottobre 2027 <span>· Montalcino, Siena</span></div>
+  <svg width="1200" height="150" viewBox="0 0 1200 150">
+    <path d="M0 30 C 180 0, 360 -6, 560 18 S 900 30, 1200 12 L1200 150 L0 150 Z" fill="#e8dcc6"/>
+    <path d="M0 78 C 220 56, 420 50, 640 60 S 1000 44, 1200 50 L1200 150 L0 150 Z" fill="#dfc28a"/>
+    <path d="M0 110 C 260 92, 520 86, 760 92 S 1060 80, 1200 86 L1200 150 L0 150 Z" fill="#a9592a"/>
+    <g fill="#3d4630">
+      <ellipse cx="820" cy="68" rx="7" ry="28"/><ellipse cx="842" cy="62" rx="7" ry="30"/>
+      <ellipse cx="864" cy="59" rx="7" ry="31"/><ellipse cx="886" cy="58" rx="7" ry="30"/>
+    </g>
+  </svg>
+</body>
+</html>

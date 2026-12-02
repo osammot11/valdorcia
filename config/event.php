@@ -68,25 +68,27 @@ return [
     'onsite_price' => 55.00,
 
     // La chiave è il valore salvato in database e validato dai controller.
+    // Km, dislivelli e orari dal regolamento 2027 (aggiornato al 1/12/2026): "orari in via di
+    // definizione, possono subire variazioni". Usati anche dalla pagina Regolamento.
     'routes' => [
         'frugale' => [
             'name' => 'Frugale',
-            'km' => 45,                   // il sito ufficiale riporta sia 39 sia 45 km: DA CONFERMARE
+            'km' => 38,
             'elevation' => 800,
             'level' => 'Per tutti',
             'certificate' => 'non agonistico',
-            'start' => '9:00',
+            'start' => '9:30',
             'limit' => null,
             'gpx' => ['Traccia 2026' => 'https://valdorciagravel.it/wp-content/uploads/2026/10/Frugale_2026.gpx'],
             'text' => "Il percorso breve, adatto a tutti: in una mattinata tocca molti dei luoghi simbolo della Val d'Orcia, tra filari di cipressi e strade bianche, con un ristoro speciale lungo la strada.",
         ],
         'saporito' => [
             'name' => 'Saporito',
-            'km' => 73,
-            'elevation' => 1550,
+            'km' => 70,
+            'elevation' => 1600,
             'level' => 'Equilibrato',
             'certificate' => 'agonistico',
-            'start' => '8:00',
+            'start' => '8:30',
             'limit' => null,
             'gpx' => ['Traccia 2026' => 'https://valdorciagravel.it/wp-content/uploads/2026/10/saporito_2026.gpx'],
             'text' => "Il più equilibrato: impegnativo il giusto, attraversa i paesaggi più famosi della valle con due ristori dai sapori tipici.",
@@ -94,10 +96,10 @@ return [
         'goloso' => [
             'name' => 'Goloso',
             'km' => 118,
-            'elevation' => 2400,
+            'elevation' => 2450,
             'level' => 'Allenati',
             'certificate' => 'agonistico',
-            'start' => '7:00',
+            'start' => '7:30',
             'limit' => 300,
             'gpx' => ['Traccia 2026' => 'https://valdorciagravel.it/wp-content/uploads/2026/10/Goloso_2026.gpx'],
             'text' => "Una giornata intera in sella per chi è allenato: distanza e dislivello si fanno sentire, ripagati da passaggi come il castello di Contignano e quattro ristori, tra cui quello nel borgo di Castelnuovo dell'Abate.",
@@ -105,13 +107,13 @@ return [
         'luculliano' => [
             'name' => 'Luculliano – Il Viaggio',
             'short_name' => 'Luculliano',
-            'km' => 220,
-            'elevation' => 4800,
+            'km' => 215,
+            'elevation' => 4770,
             'level' => 'Due giorni',
             'certificate' => 'agonistico',
-            'start' => 'sabato 12:00',
+            'start' => '11:00',           // sabato da Montalcino; domenica si riparte da Radicofani alle 7:00
             'limit' => 150,
-            'stages' => "Due giorni con tappa a Radicofani.",
+            'stages' => "Due giorni: sabato circa 100 km da Montalcino a Radicofani, domenica circa 115 km con ripartenza da Radicofani alle 7:00.",
             'includes' => 'cena del sabato e colazione della domenica al campo base di Radicofani e trasporto bagagli da Montalcino a Radicofani e ritorno',
             'gpx' => ['1ª tappa 2026' => 'https://valdorciagravel.it/wp-content/uploads/2026/10/Luculliano_tappa_1_20261.gpx', '2ª tappa 2026' => 'https://valdorciagravel.it/wp-content/uploads/2026/10/Luculliano_tappa_2_2026.gpx'],
             'text' => "Un viaggio in bikepacking su due giorni: il primo nel foliage del Monte Amiata, il secondo dentro la Val d'Orcia. Percorso non segnalato, con traccia GPX fornita a tutti; luci anteriori e posteriori obbligatorie.",

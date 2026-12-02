@@ -5,7 +5,7 @@
     $isLuculliano = $ticket->route_choice === 'luculliano';
     $routeName = $route['name'] ?? $ticket->route_choice;
     $startDay = $isLuculliano ? config('event.saturday_label') : config('event.sunday_label');
-    $startTime = $route ? ($isLuculliano ? '12:00' : $route['start']) : null;
+    $startTime = $route['start'] ?? null;
     $confirmed = config('event.logistics_confirmed');
     $membershipLabel = $ticket->day_card ? 'Giornaliera, inclusa' : trim(($ticket->membership ?? '—') . ' ' . ($ticket->membership_number ?? ''));
     $logo = public_path('images/valdorcia-gravel/logo-valdorcia-gravel.png');

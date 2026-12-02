@@ -51,7 +51,7 @@ class PageController extends Controller
         'regolamento' => [
             'view' => 'pages.regolamento',
             'title' => "Regolamento | Val d'Orcia Gravel",
-            'description' => "Regolamento di Val d'Orcia Gravel 2027, in via di definizione.",
+            'description' => "Regolamento di Val d'Orcia Gravel 2027: requisiti, certificato medico, tessera, quote, partenze, equipaggiamento obbligatorio.",
         ],
         'programma' => [
             'view' => 'pages.programma',
@@ -66,7 +66,7 @@ class PageController extends Controller
         'percorsi' => [
             'view' => 'pages.percorsi',
             'title' => "Percorsi | Val d'Orcia Gravel",
-            'description' => "I quattro percorsi di Val d'Orcia Gravel: Frugale, Saporito, Goloso e Luculliano, da 45 a 220 km. Tracce 2027 in via di definizione.",
+            'description' => "I quattro percorsi di Val d'Orcia Gravel: Frugale, Saporito, Goloso e Luculliano, da 38 a 215 km. Tracce 2027 in via di definizione.",
         ],
         'come-arrivare' => [
             'view' => 'pages.come-arrivare',
@@ -81,7 +81,7 @@ class PageController extends Controller
         'termini-condizioni' => [
             'view' => 'pages.regolamento',
             'title' => "Regolamento | Val d'Orcia Gravel",
-            'description' => "Regolamento di Val d'Orcia Gravel 2027, in via di definizione.",
+            'description' => "Regolamento di Val d'Orcia Gravel 2027: requisiti, certificato medico, tessera, quote, partenze, equipaggiamento obbligatorio.",
         ],
     ];
 
@@ -120,6 +120,15 @@ class PageController extends Controller
                 $data['registrationOpen'] = \App\Services\Registration::isOpen();
             } catch (Throwable $e) {
                 $data['registrationOpen'] = true;
+            }
+        }
+
+        // Il regolamento mostra le quote degli scaglioni, così restano allineate all'admin
+        if ($page['view'] === 'pages.regolamento') {
+            try {
+                $data['tiers'] = \App\Models\PriceTier::whereNull('access_code')->orderBy('starts_on')->get();
+            } catch (Throwable $e) {
+                $data['tiers'] = collect();
             }
         }
 
