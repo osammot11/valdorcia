@@ -78,19 +78,19 @@ class BlogTest extends TestCase
         $admin = User::factory()->create();
 
         $this->actingAs($admin)->post('/admin/blog', [
-            'title' => 'Comunicato stampa 1 – 2027',
+            'title' => 'Comunicato di prova',
             'published_on' => '2027-01-10',
             'body' => "## Aperte le iscrizioni 2027\r\n\r\nDa oggi ci si iscrive online.\r\nSecondo rigo dello stesso paragrafo.\r\n\r\nSecondo paragrafo.",
             'published' => '0',
         ])->assertRedirect('/admin/blog');
 
-        $post = Post::firstWhere('slug', 'comunicato-stampa-1-2027');
+        $post = Post::firstWhere('slug', 'comunicato-di-prova');
         $this->assertFalse($post->published);
-        $this->get('/blog/comunicato-stampa-1-2027')->assertNotFound();
+        $this->get('/blog/comunicato-di-prova')->assertNotFound();
 
         $this->actingAs($admin)->put("/admin/blog/{$post->id}", [
-            'title' => 'Comunicato stampa 1 – 2027',
-            'slug' => 'comunicato-stampa-1-2027',
+            'title' => 'Comunicato di prova',
+            'slug' => 'comunicato-di-prova',
             'published_on' => '2027-01-10',
             'body' => $post->body,
             'published' => '1',
@@ -100,7 +100,7 @@ class BlogTest extends TestCase
 
         $post->refresh();
         $this->assertTrue($post->published);
-        $this->assertStringStartsWith('/uploads/blog/comunicato-stampa-1-2027-', $post->image);
+        $this->assertStringStartsWith('/uploads/blog/comunicato-di-prova-', $post->image);
         $this->assertFileExists(public_path(ltrim($post->image, '/')));
         $this->assertSame([
             ['type' => 'heading', 'text' => 'Aperte le iscrizioni 2027'],
@@ -108,7 +108,7 @@ class BlogTest extends TestCase
             ['type' => 'text', 'text' => 'Secondo paragrafo.'],
         ], $post->paragraphs());
 
-        $this->get('/blog/comunicato-stampa-1-2027')->assertOk()
+        $this->get('/blog/comunicato-di-prova')->assertOk()
             ->assertSee('Aperte le iscrizioni 2027')
             ->assertSee('© Fotografo')
             ->assertSee($post->image);
@@ -135,7 +135,7 @@ class BlogTest extends TestCase
 
     protected function tearDown(): void
     {
-        foreach (File::glob(public_path('uploads/blog/comunicato-stampa-1-2027-*')) as $file) {
+        foreach (File::glob(public_path('uploads/blog/comunicato-di-prova-*')) as $file) {
             File::delete($file);
         }
         parent::tearDown();

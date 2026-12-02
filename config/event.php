@@ -107,7 +107,7 @@ return [
             'start' => 'sabato 12:00',
             'limit' => 150,
             'stages' => "Due giorni con tappa a Radicofani.",
-            'includes' => 'cena del sabato a Radicofani, colazione della domenica e trasporto bagagli da e per Radicofani',
+            'includes' => 'cena del sabato e colazione della domenica al campo base di Radicofani e trasporto bagagli da Montalcino a Radicofani e ritorno',
             'gpx' => ['1ª tappa 2026' => 'https://valdorciagravel.it/wp-content/uploads/2026/10/Luculliano_tappa_1_20261.gpx', '2ª tappa 2026' => 'https://valdorciagravel.it/wp-content/uploads/2026/10/Luculliano_tappa_2_2026.gpx'],
             'text' => "Un viaggio in bikepacking su due giorni: il primo nel foliage del Monte Amiata, il secondo dentro la Val d'Orcia. Percorso non segnalato, con traccia GPX fornita a tutti; luci anteriori e posteriori obbligatorie.",
         ],

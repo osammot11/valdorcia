@@ -7,7 +7,7 @@
 <ul class="price-list tier-list">
     @foreach ($tiers as $tier)
         @php
-            // Percorsi con lo stesso prezzo raggruppati: "Frugale, Saporito, Goloso 25 € · Luculliano 70 €"
+            // Percorsi con lo stesso prezzo raggruppati: "Frugale, Saporito, Goloso 28 € · Luculliano 75 €"
             $groups = $routeNames->keys()
                 ->filter(fn ($k) => $tier->priceFor($k) !== null)
                 ->groupBy(fn ($k) => (string) $tier->priceFor($k))

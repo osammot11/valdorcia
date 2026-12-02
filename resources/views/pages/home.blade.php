@@ -50,7 +50,7 @@
             </p>
             <h1 class="hero__title"><span class="hero__line" data-enter>Val d'Orcia</span> <span class="hero__line hero__line--accent" data-enter>Gravel</span></h1>
             <p class="lead hero__copy" data-enter>Pedala sulle strade bianche più belle del mondo, patrimonio UNESCO. La {{ config('event.edition_number') }} edizione parte da {{ config('event.location') }}, con {{ count($routes) }} percorsi tutti rinnovati.</p>
-            <p class="hero__note" data-enter>Iscrizioni online dal 10 dicembre 2026 a prezzo agevolato: 25 € (70 € per il Luculliano).</p>
+            <p class="hero__note" data-enter>Iscrizioni online dal 10 dicembre 2026 a prezzo agevolato: 28 € (75 € per il Luculliano).</p>
             <div class="hero__actions" data-enter>
                 <a href="/iscrizione" class="btn">Iscrizioni e quote</a>
                 <a href="#edizione-2026" class="btn btn-ghost">Com'è andata nel 2026</a>
@@ -94,7 +94,7 @@
                 </div>
                 <div class="intro__body">
                     <p>La nuova sede dell'edizione {{ config('event.edition_year') }} sarà {{ config('event.location') }}, il {{ config('event.date_label') }}. Tutti i percorsi saranno rinnovati e, dopo il grande successo, torna il Luculliano: un viaggio di due giorni in pieno spirito gravel e bikepacking, ampliato a {{ $routes['luculliano']['limit'] }} iscritti.</p>
-                    <p>Le iscrizioni online aprono il 10 dicembre 2026 a prezzo agevolato: 25 € per Frugale, Saporito e Goloso, 70 € per il Luculliano. Tutte le quote sono nella pagina <a class="hyperlink" href="/iscrizione">iscrizioni</a>.</p>
+                    <p>Le iscrizioni online aprono il 10 dicembre 2026 a prezzo agevolato: 28 € per Frugale, Saporito e Goloso, 75 € per il Luculliano. Tutte le quote sono nella pagina <a class="hyperlink" href="/iscrizione">iscrizioni</a>.</p>
                     <p>La {{ config('event.name') }} fa parte del circuito <a class="hyperlink" href="https://gravelroadstuscany.it/" target="_blank" rel="noopener">Gravel Roads Tuscany</a> e del circuito MUT.</p>
                 </div>
             </div>

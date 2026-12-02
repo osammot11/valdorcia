@@ -22,7 +22,7 @@ class RegistrationClosedTest extends TestCase
             ->assertOk()
             ->assertSee('riapriranno il 10 dicembre 2026!')
             ->assertSee('Goloso · 118 km')
-            ->assertSee('25,00 € dal 10 dicembre')
+            ->assertSee('28,00 € dal 10 dicembre')
             ->assertSee('/iscrizione/apertura.ics')
             ->assertSee('/percorsi#goloso')
             ->assertDontSee('Scegli il percorso e inserisci i dati')
