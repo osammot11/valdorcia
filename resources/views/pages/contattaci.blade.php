@@ -17,11 +17,11 @@
                     <h2>Organizzazione</h2>
                     <p class="top-margin-large"><a class="hyperlink" href="mailto:{{ config('event.email') }}">{{ config('event.email') }}</a><br>
                     {{ config('event.phone_contact') }}: <a class="hyperlink" href="tel:{{ str_replace(' ', '', config('event.phone')) }}">{{ config('event.phone') }}</a></p>
-                    <p class="top-margin-mid">Per le richieste sui biglietti indica il codice che trovi nel PDF. Reclami: <a class="hyperlink" href="mailto:{{ config('event.claims_email') }}">{{ config('event.claims_email') }}</a>.</p>
+                    <p class="top-margin-mid">Per le richieste sui biglietti indica il codice che trovi nel PDF.@if (config('event.claims_email') !== config('event.email')) Reclami: <a class="hyperlink" href="mailto:{{ config('event.claims_email') }}">{{ config('event.claims_email') }}</a>.@endif</p>
                 </div>
                 <div class="card">
                     <h2>Dormire e mangiare</h2>
-                    <p class="top-margin-large">Pro Loco di Castiglione d'Orcia: <a class="hyperlink" href="mailto:prolococastiglionedorcia@gmail.com">prolococastiglionedorcia@gmail.com</a></p>
+                    <p class="top-margin-large">Pro Loco di Montalcino: <a class="hyperlink" href="mailto:bike@bikemontalcino.it">bike@bikemontalcino.it</a>, Fulvia <a class="hyperlink" href="tel:+393428522080">342 852 2080</a></p>
                     <p class="top-margin-mid">Pro Loco di Radicofani (Luculliano): <a class="hyperlink" href="mailto:prolocoradicofani@gmail.com">prolocoradicofani@gmail.com</a></p>
                 </div>
                 <div class="card">

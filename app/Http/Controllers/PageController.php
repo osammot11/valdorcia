@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ticket;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
 use Throwable;
@@ -89,7 +90,7 @@ class PageController extends Controller
         'styleguide',
     ];
 
-    public function show(?string $slug = ''): Response
+    public function show(?string $slug = ''): Response|RedirectResponse
     {
         $slug = trim((string) $slug, '/');
         $slug = Str::replaceEnd('.php', '', $slug);
@@ -99,6 +100,11 @@ class PageController extends Controller
         }
 
         abort_unless(array_key_exists($slug, self::PAGES), 404);
+
+        // Merchandising oscurato: redirect temporaneo, così i vecchi link non finiscono su un 404
+        if ($slug === 'merchandising' && ! config('event.merchandising_visible')) {
+            return redirect('/', 302);
+        }
 
         $page = self::PAGES[$slug];
         $data = [

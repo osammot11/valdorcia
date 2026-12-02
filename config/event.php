@@ -36,8 +36,13 @@ return [
     'start_place' => 'Montalcino',       // "La VI edizione partirà da Montalcino": luogo preciso in via di definizione
     'region' => 'Siena, Toscana',
 
-    'email' => 'bike@bikemontalcino.it',
-    'claims_email' => 'info@bikemontalcino.it',
+    // Pagina Merchandising: nascosta finché l'organizzazione non la riattiva (Federico, 2/12/2026).
+    // Con false /merchandising rimanda alla home e il link sparisce dal footer.
+    'merchandising_visible' => false,
+
+    // Email di riferimento per contatti, organizzazione e richieste (Federico, 2/12/2026)
+    'email' => 'info@valdorciagravel.it',
+    'claims_email' => 'info@valdorciagravel.it',
     'phone' => '+39 347 053 5638',
     'phone_contact' => 'Mauro',
 
