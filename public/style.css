@@ -709,6 +709,12 @@ section { padding: clamp(64px, 9vw, 120px) var(--gutter); }
 .route-option__info strong { font-size: 20px; font-stretch: 85%; text-transform: uppercase; }
 .route-option__info small { color: var(--ink-soft); font-size: 14px; }
 .route-option__info em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--clay); }
+.route-option__info .route-option__price { color: var(--ink); }
+.payment-choice { margin-top: 28px; }
+.payment-choice[hidden] { display: none; }
+.payment-choice__option { display: inline-flex; align-items: center; gap: 10px; margin-right: 28px; font-weight: 700; cursor: pointer; }
+.payment-choice__option input { margin: 0; accent-color: var(--clay); width: 18px; height: 18px; }
+.payment-choice .confirm__note { margin-top: 14px; }
 .certificate-box { margin-top: 28px; padding: 20px; border: 1px dashed var(--ink); background: var(--surface); }
 .certificate-box p { margin: 6px 0 12px; color: var(--ink-soft); }
 .certificate-declaration { display: flex; gap: 12px; align-items: flex-start; margin-top: 20px; max-width: 720px; font-size: 16px; }

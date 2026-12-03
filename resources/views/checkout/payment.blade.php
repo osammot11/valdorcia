@@ -17,23 +17,25 @@
 
     <div class="checkout-wrapper checkout-narrow stack-large">
         <div class="stack-mid center-text">
-            <p class="checkout-kicker">Ordine {{ $order->group_code }}</p>
-            <h1>Pagamento iscrizione</h1>
-            <p>Completa il pagamento con carta senza uscire dal sito.</p>
+            <p class="checkout-kicker">{{ $kicker }}</p>
+            <h1>{{ $heading }}</h1>
+            <p>{{ $intro }}</p>
         </div>
 
         <div class="checkout-summary stack-mid">
-            <div class="checkout-summary-row">
-                <span>Partecipanti</span>
-                <strong>{{ $order->tickets->count() }}</strong>
-            </div>
+            @foreach ($rows as $label => $value)
+                <div class="checkout-summary-row">
+                    <span>{{ $label }}</span>
+                    <strong>{{ $value }}</strong>
+                </div>
+            @endforeach
             <div class="checkout-summary-row">
                 <span>Metodo</span>
                 <strong>Carta</strong>
             </div>
             <div class="checkout-summary-row checkout-summary-total">
-                <span>Totale</span>
-                <strong>{{ number_format($order->total_amount, 2, ',', '.') }}€</strong>
+                <span>{{ $totalLabel }}</span>
+                <strong>{{ number_format($amount, 2, ',', '.') }}€</strong>
             </div>
         </div>
 
@@ -45,13 +47,13 @@
             <div id="payment-message" class="payment-message hidden"></div>
 
             <button class="btn fullwidth" id="submit" type="submit">
-                <span id="button-text">Paga {{ number_format($order->total_amount, 2, ',', '.') }}€</span>
+                <span id="button-text">Paga {{ number_format($amount, 2, ',', '.') }}€</span>
                 <span id="spinner" class="hidden">Pagamento in corso...</span>
             </button>
         </form>
 
         <div class="center-text">
-            <a href="{{ route('iscrizione') }}" class="hyperlink">Torna al modulo iscrizione</a>
+            <a href="{{ $backUrl }}" class="hyperlink">{{ $backLabel }}</a>
         </div>
     </div>
 
@@ -114,11 +116,11 @@
             const { error, paymentIntent } = await stripe.confirmPayment({
                 elements,
                 confirmParams: {
-                    return_url: @json(route('checkout.success', ['order_code' => $order->group_code])),
+                    return_url: @json($returnUrl),
                     payment_method_data: {
                         billing_details: {
-                            name: @json(trim(($order->tickets->first()?->first_name ?? '') . ' ' . ($order->tickets->first()?->last_name ?? ''))),
-                            email: @json($order->tickets->first()?->email),
+                            name: @json($billingName),
+                            email: @json($billingEmail),
                         },
                     },
                 },
@@ -132,7 +134,7 @@
             }
 
             if (paymentIntent && paymentIntent.status === 'succeeded') {
-                window.location.href = @json(route('checkout.success', ['order_code' => $order->group_code]));
+                window.location.href = @json($returnUrl);
                 return;
             }
 

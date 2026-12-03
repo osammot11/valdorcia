@@ -10,11 +10,13 @@
     $routes = config('event.routes');
     $current = $routes[$ticket->route_choice] ?? null;
     $reasons = [
-        'price' => 'Quota diversa: per passare a questo percorso scrivici',
+        'cheaper' => 'Quota più bassa: per passare a questo percorso scrivici',
         'contact' => 'Per questo cambio scrivici',
         'full' => 'Al completo',
     ];
     $anyAvailable = collect($options)->contains('available', true);
+    $anyPaid = collect($options)->contains(fn ($o) => $o['available'] && $o['difference'] > 0);
+    $euro = fn ($v) => number_format($v, 2, ',', '.') . ' €';
 @endphp
 
 @section('content')
@@ -23,7 +25,7 @@
             <div class="inner">
                 <span class="kicker">Cambia percorso</span>
                 <h1>{{ $ticket->first_name }} {{ $ticket->last_name }}</h1>
-                <p class="lead">Ora sei iscritto al <strong>{{ $current['name'] ?? $ticket->route_choice }}</strong>{{ $current ? ' (' . $current['km'] . ' km)' : '' }}. Puoi passare a un altro percorso con la stessa quota fino al {{ config('event.online_closes_label') }}: il codice del biglietto resta lo stesso e ti mandiamo via email il PDF aggiornato.</p>
+                <p class="lead">Ora sei iscritto al <strong>{{ $current['name'] ?? $ticket->route_choice }}</strong>{{ $current ? ' (' . $current['km'] . ' km)' : '' }}. Puoi cambiare percorso fino al {{ config('event.online_closes_label') }}: se il nuovo percorso ha una quota più alta paghi solo la differenza. Il codice del biglietto resta lo stesso e ti mandiamo via email il PDF aggiornato.</p>
             </div>
         </section>
 
@@ -46,18 +48,31 @@
                             @foreach ($options as $key => $option)
                                 @php $route = $routes[$key]; @endphp
                                 <label @class(['route-option', 'is-disabled' => ! $option['available']])>
-                                    <input type="radio" name="route_choice" value="{{ $key }}" data-needs-certificate="{{ $option['needs_certificate'] ? 1 : 0 }}" @disabled(! $option['available']) @checked(old('route_choice') === $key) required>
+                                    <input type="radio" name="route_choice" value="{{ $key }}" data-needs-certificate="{{ $option['needs_certificate'] ? 1 : 0 }}" data-difference="{{ $option['difference'] }}" @disabled(! $option['available']) @checked(old('route_choice') === $key) required>
                                     <span class="route-option__km">{{ $route['km'] }}<small>km</small></span>
                                     <span class="route-option__info">
                                         <strong>{{ $route['name'] }}</strong>
                                         <small>{{ $route['level'] }} · certificato {{ $route['certificate'] }}</small>
                                         @if (! $option['available'])
                                             <em>{{ $reasons[$option['reason']] }}</em>
+                                        @elseif ($option['difference'] > 0)
+                                            <em class="route-option__price">+ {{ $euro($option['difference']) }} da pagare</em>
+                                        @else
+                                            <em class="route-option__price">Stessa quota</em>
                                         @endif
                                     </span>
                                 </label>
                             @endforeach
                         </fieldset>
+
+                        @if ($anyPaid)
+                            <fieldset class="route-options payment-choice" id="payment-box" hidden>
+                                <legend class="kicker">Paga la differenza con</legend>
+                                <label class="payment-choice__option"><input type="radio" name="payment_method" value="stripe" @checked(old('payment_method', 'stripe') === 'stripe')> <span>Carta</span></label>
+                                <label class="payment-choice__option"><input type="radio" name="payment_method" value="paypal" @checked(old('payment_method') === 'paypal')> <span>PayPal</span></label>
+                                <p class="confirm__note" id="paid-certificate-note" hidden>Il percorso scelto richiede il certificato di idoneità agonistica per il ciclismo: dopo il pagamento lo carichi dalla pagina del certificato (ti ricordiamo via email ogni 10 giorni finché manca).</p>
+                            </fieldset>
+                        @endif
 
                         <div class="certificate-box" id="certificate-box" @if (! collect($options)->contains('needs_certificate', true)) hidden @endif>
                             <label for="medical_certificate" class="kicker">Certificato medico agonistico</label>
@@ -67,12 +82,12 @@
 
                         <div class="confirm__actions">
                             @if ($anyAvailable)
-                                <button type="submit" class="btn">Conferma il cambio</button>
+                                <button type="submit" class="btn" id="route-change-submit">Conferma il cambio</button>
                             @endif
                             <a href="{{ route('checkout.success', ['order_code' => $order->group_code]) }}" class="hyperlink">Torna ai biglietti</a>
                         </div>
 
-                        <p class="confirm__note">La quota non cambia e non è rimborsabile. Per passare a un percorso con una quota diversa, come il Luculliano, scrivi a <a class="hyperlink" href="mailto:{{ config('event.email') }}">{{ config('event.email') }}</a> indicando il codice biglietto {{ $ticket->unique_ticket_code }}.</p>
+                        <p class="confirm__note">La differenza si calcola sulle quote del periodo in cui ti sei iscritto. La quota versata non è rimborsabile: per passare a un percorso con una quota più bassa scrivi a <a class="hyperlink" href="mailto:{{ config('event.email') }}">{{ config('event.email') }}</a> indicando il codice biglietto {{ $ticket->unique_ticket_code }}.</p>
                     </form>
                 @endif
             </div>
@@ -80,15 +95,22 @@
     </main>
 
     <script>
-        // Il campo del certificato compare solo se il percorso scelto lo richiede (il server lo controlla comunque)
+        // Certificato da caricare subito solo per i cambi gratuiti; per quelli a pagamento si sceglie come pagare
+        // (il server controlla comunque tutto)
         (function () {
             const box = document.getElementById('certificate-box');
-            const input = document.getElementById('medical_certificate');
+            const payment = document.getElementById('payment-box');
+            const paidNote = document.getElementById('paid-certificate-note');
+            const submit = document.getElementById('route-change-submit');
             if (!box) return;
             function sync() {
                 const chosen = document.querySelector('input[name=route_choice]:checked');
                 const needed = chosen && chosen.dataset.needsCertificate === '1';
-                box.hidden = !needed;
+                const paid = chosen && parseFloat(chosen.dataset.difference) > 0;
+                box.hidden = !needed || paid;
+                if (payment) payment.hidden = !paid;
+                if (paidNote) paidNote.hidden = !(needed && paid);
+                if (submit) submit.textContent = paid ? 'Vai al pagamento' : 'Conferma il cambio';
             }
             document.querySelectorAll('input[name=route_choice]').forEach(r => r.addEventListener('change', sync));
             sync();

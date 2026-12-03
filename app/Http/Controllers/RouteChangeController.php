@@ -5,18 +5,22 @@ namespace App\Http\Controllers;
 use App\Jobs\SendTicketEmail;
 use App\Models\Order;
 use App\Models\PriceTier;
+use App\Models\RouteChange;
 use App\Models\Ticket;
 use App\Services\Registration;
+use App\Services\RouteChanger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use RuntimeException;
 
 /**
- * Cambio di percorso fatto dall'iscritto dal link della pagina di conferma.
- * Si può passare solo a un percorso con la stessa quota, entro la chiusura delle iscrizioni online.
+ * Cambio di percorso fatto dall'iscritto dal link della pagina di conferma, entro la chiusura delle iscrizioni online.
+ * Stessa quota: il cambio è immediato. Quota più alta: si paga la differenza (vedi RouteChangePaymentController).
+ * Quota più bassa: si scrive all'organizzazione.
  */
 class RouteChangeController extends Controller
 {
@@ -42,6 +46,7 @@ class RouteChangeController extends Controller
 
         $validated = $request->validate([
             'route_choice' => ['required', Rule::in($allowed)],
+            'payment_method' => ['nullable', 'in:stripe,paypal'],
             // Facoltativo: se manca, si carica dopo dal portale del certificato
             'medical_certificate' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
         ], [
@@ -52,24 +57,20 @@ class RouteChangeController extends Controller
 
         $previous = $ticket->route_choice;
         $target = $validated['route_choice'];
+        $difference = $options[$target]['difference'];
+
+        if ($difference > 0) {
+            return $this->startPayment($request, $ticket, $target, $difference);
+        }
 
         try {
-            DB::transaction(function () use ($request, $order, $ticket, $target, $options) {
+            DB::transaction(function () use ($request, $ticket, $target) {
                 // Il posto attuale si libera e se ne occupa uno sul nuovo percorso: il totale non cambia
                 if (Registration::remainingByRoute()[$target] < 1) {
                     throw new RuntimeException('Il percorso ' . config("event.routes.$target.name") . ' è al completo.');
                 }
 
-                $data = ['route_choice' => $target];
-                if ($request->hasFile('medical_certificate')) {
-                    $data['medical_certificate_path'] = $request->file('medical_certificate')->store('certificates/' . $order->group_code, 'local');
-                    $data['certificate_reminded_at'] = null;
-                } elseif ($options[$target]['needs_certificate']) {
-                    // Il certificato non agonistico non vale più per il nuovo percorso: torna "da caricare"
-                    $data['medical_certificate_path'] = null;
-                    $data['certificate_reminded_at'] = null;
-                }
-                $ticket->update($data);
+                RouteChanger::move($ticket, $target, $request->file('medical_certificate'));
             });
         } catch (RuntimeException $e) {
             return back()->withErrors(['route_choice' => $e->getMessage()]);
@@ -81,6 +82,42 @@ class RouteChangeController extends Controller
         return redirect()
             ->route('checkout.success', ['order_code' => $order->group_code])
             ->with('route_changed', 'Fatto: il biglietto di ' . $ticket->first_name . ' ' . $ticket->last_name . ' ora è per il ' . config("event.routes.$target.name") . '. Ti abbiamo mandato via email il PDF aggiornato.');
+    }
+
+    /** Quota più alta: si tiene il posto sul nuovo percorso e si passa al pagamento della differenza. */
+    private function startPayment(Request $request, Ticket $ticket, string $target, float $difference)
+    {
+        $method = $request->input('payment_method');
+        if (! $method) {
+            return back()->withInput()->withErrors(['payment_method' => 'Scegli come pagare la differenza.']);
+        }
+        if ($method === 'stripe' && (blank(config('services.stripe.secret')) || blank(config('services.stripe.key')))) {
+            return back()->withInput()->withErrors(['payment_method' => 'Il pagamento con carta in questo momento non è disponibile: prova con PayPal o scrivici.']);
+        }
+
+        try {
+            $change = DB::transaction(function () use ($ticket, $target, $difference, $method) {
+                // Un solo cambio in attesa per biglietto: una nuova richiesta sostituisce la precedente
+                RouteChange::where('ticket_id', $ticket->id)->where('status', 'pending')->update(['status' => 'cancelled']);
+
+                if (Registration::remainingByRoute()[$target] < 1) {
+                    throw new RuntimeException('Il percorso ' . config("event.routes.$target.name") . ' è al completo.');
+                }
+
+                return RouteChange::create([
+                    'code' => 'RCH_' . strtoupper(Str::random(12)),
+                    'ticket_id' => $ticket->id,
+                    'from_route' => $ticket->route_choice,
+                    'to_route' => $target,
+                    'amount' => $difference,
+                    'payment_method' => $method,
+                ]);
+            });
+        } catch (RuntimeException $e) {
+            return back()->withErrors(['route_choice' => $e->getMessage()]);
+        }
+
+        return redirect()->route('route-change.pay', $change->code);
     }
 
     /** @return array{0: Order, 1: Ticket} */
@@ -101,9 +138,10 @@ class RouteChangeController extends Controller
     }
 
     /**
-     * Stato di ogni altro percorso per questo biglietto.
+     * Stato di ogni altro percorso per questo biglietto. La differenza si calcola sulle quote
+     * dello scaglione in cui ci si è iscritti (senza la tessera giornaliera).
      *
-     * @return array<string, array{available: bool, reason: ?string, needs_certificate: bool}>
+     * @return array<string, array{available: bool, reason: ?string, needs_certificate: bool, difference: float}>
      */
     private function options(Order $order, Ticket $ticket): array
     {
@@ -111,8 +149,6 @@ class RouteChangeController extends Controller
         $tier = PriceTier::where('name', $order->discount_code)->first();
         $currentPrice = $tier?->priceFor($ticket->route_choice);
         $remaining = Registration::remainingByRoute();
-        $hasCompetitiveCertificate = $ticket->medical_certificate_path
-            && ($routes[$ticket->route_choice]['certificate'] ?? null) === 'agonistico';
 
         $options = [];
         foreach ($routes as $key => $route) {
@@ -121,9 +157,10 @@ class RouteChangeController extends Controller
             }
 
             $price = $tier?->priceFor($key);
+            $difference = ($currentPrice === null || $price === null) ? 0.0 : round($price - $currentPrice, 2);
             $reason = match (true) {
                 $currentPrice === null || $price === null => 'contact',
-                abs($price - $currentPrice) > 0.009 => 'price',
+                $difference < -0.009 => 'cheaper',
                 $remaining[$key] < 1 => 'full',
                 default => null,
             };
@@ -131,7 +168,8 @@ class RouteChangeController extends Controller
             $options[$key] = [
                 'available' => $reason === null,
                 'reason' => $reason,
-                'needs_certificate' => $route['certificate'] === 'agonistico' && ! $hasCompetitiveCertificate,
+                'needs_certificate' => RouteChanger::needsNewCertificate($ticket, $key),
+                'difference' => max(0.0, $difference),
             ];
         }
 

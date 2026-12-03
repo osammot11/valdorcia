@@ -223,10 +223,22 @@ class CheckoutController extends Controller
                 ->withErrors(['payment_method' => 'Non siamo riusciti ad avviare il pagamento con carta. Riprova tra poco.']);
         }
 
+        $first = $order->tickets->first();
+
         return view('checkout.payment', [
-            'order' => $order,
+            'kicker' => 'Ordine ' . $order->group_code,
+            'heading' => 'Pagamento iscrizione',
+            'intro' => 'Completa il pagamento con carta senza uscire dal sito.',
+            'rows' => ['Partecipanti' => $order->tickets->count()],
+            'amount' => $order->total_amount,
+            'totalLabel' => 'Totale',
             'clientSecret' => $paymentIntent->client_secret,
             'stripeKey' => config('services.stripe.key'),
+            'returnUrl' => route('checkout.success', ['order_code' => $order->group_code]),
+            'backUrl' => route('iscrizione'),
+            'backLabel' => 'Torna al modulo iscrizione',
+            'billingName' => trim(($first?->first_name ?? '') . ' ' . ($first?->last_name ?? '')),
+            'billingEmail' => $first?->email,
         ]);
     }
 

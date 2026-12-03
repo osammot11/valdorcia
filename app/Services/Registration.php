@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\PriceTier;
+use App\Models\RouteChange;
 use App\Models\Ticket;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -83,9 +84,18 @@ class Registration
             ->pluck('total', 'route_choice')
             ->all();
 
+        // Cambi di percorso in attesa del pagamento della differenza: tengono il posto sul nuovo percorso
+        $changes = RouteChange::query()
+            ->where('status', 'pending')
+            ->where('created_at', '>=', now()->subMinutes(static::HOLD_MINUTES))
+            ->selectRaw('to_route, COUNT(*) as total')
+            ->groupBy('to_route')
+            ->pluck('total', 'to_route')
+            ->all();
+
         $taken = [];
         foreach (array_keys(config('event.routes')) as $route) {
-            $taken[$route] = (int) ($counts[$route] ?? 0);
+            $taken[$route] = (int) ($counts[$route] ?? 0) + (int) ($changes[$route] ?? 0);
         }
 
         return $taken;

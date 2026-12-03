@@ -23,6 +23,11 @@ Route::post('/ordine/{order}/biglietto/{ticket}/percorso', [\App\Http\Controller
     ->middleware('throttle:10,1')
     ->name('route-change.update');
 
+// Pagamento della differenza per un percorso con la quota più alta
+Route::get('/cambio-percorso/{code}/pagamento', [\App\Http\Controllers\RouteChangePaymentController::class, 'pay'])->name('route-change.pay');
+Route::get('/cambio-percorso/{code}/conferma', [\App\Http\Controllers\RouteChangePaymentController::class, 'confirm'])->name('route-change.confirm');
+Route::get('/cambio-percorso/{code}/annulla', [\App\Http\Controllers\RouteChangePaymentController::class, 'cancel'])->name('route-change.cancel');
+
 // Portale del certificato medico: si carica anche dopo l'iscrizione (link da conferma ed email)
 Route::get('/ordine/{order}/biglietto/{ticket}/certificato', [\App\Http\Controllers\CertificateController::class, 'show'])->name('certificate.show');
 Route::post('/ordine/{order}/biglietto/{ticket}/certificato', [\App\Http\Controllers\CertificateController::class, 'update'])
