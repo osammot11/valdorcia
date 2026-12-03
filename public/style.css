@@ -788,3 +788,18 @@ section { padding: clamp(64px, 9vw, 120px) var(--gutter); }
     .post-card__link--text .post-card__body { padding-left: 20px; }
     .page-photo img { aspect-ratio: 3 / 2; }
 }
+
+/* --- Foto nelle pagine interne: cartello in Chi siamo, notturne nel Programma --- */
+
+.signage { grid-template-columns: 1fr 1.4fr; align-items: center; gap: clamp(28px, 5vw, 72px); }
+@media (max-width: 960px) { .signage { grid-template-columns: 1fr; } }
+.signage p { margin-top: 16px; color: var(--ink-soft); }
+.signage__photo { margin: 0; }
+.signage__photo img { display: block; width: 100%; height: auto; }
+.photo-pair-section { padding-top: 0; }
+/* Colonne proporzionali al formato delle foto (3:2 e 2:3): stessa altezza, nessun ritaglio */
+.photo-pair { display: grid; grid-template-columns: 2.25fr 1fr; gap: 12px; align-items: start; }
+.photo-pair img { display: block; width: 100%; height: auto; }
+@media (max-width: 640px) {
+  .photo-pair { grid-template-columns: 1fr; }
+}

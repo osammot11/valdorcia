@@ -93,9 +93,10 @@
                     <h2>Si riparte da {{ config('event.location') }}.</h2>
                 </div>
                 <div class="intro__body">
-                    <p>La nuova sede dell'edizione {{ config('event.edition_year') }} sarà {{ config('event.location') }}, il {{ config('event.date_label') }}. Tutti i percorsi saranno rinnovati e, dopo il grande successo, torna il Luculliano: un viaggio di due giorni in pieno spirito gravel e bikepacking, ampliato a {{ $routes['luculliano']['limit'] }} iscritti.</p>
+                    <p>La nuova sede dell'edizione {{ config('event.edition_year') }} sarà {{ config('event.location') }}, il {{ config('event.date_label') }}. Tutti i percorsi saranno rinnovati e, dopo il grande successo, torna il Luculliano: un viaggio di due giorni in pieno spirito gravel e bikepacking, ampliato a {{ $routes['luculliano']['limit'] }} iscritti, con il campo base confermato a Radicofani.</p>
+                    <p>La grande novità è il nuovo tracciato esclusivo Saporito – Banfi: {{ $routes['saporito']['km'] }} km sulle strade bianche più panoramiche, tra i vigneti del Brunello di Montalcino. Molte sono le strade della storica Granfondo del Brunello, che portava a Montalcino i più famosi biker italiani.</p>
                     <p>Le iscrizioni online aprono il 10 dicembre 2026 a prezzo agevolato: 28 € per Frugale, Saporito e Goloso, 75 € per il Luculliano. Tutte le quote sono nella pagina <a class="hyperlink" href="/iscrizione">iscrizioni</a>.</p>
-                    <p>La {{ config('event.name') }} fa parte del circuito <a class="hyperlink" href="https://gravelroadstuscany.it/" target="_blank" rel="noopener">Gravel Roads Tuscany</a> e del circuito MUT.</p>
+                    <p>La {{ config('event.name') }} fa parte del circuito <a class="hyperlink" href="https://gravelroadstuscany.it/" target="_blank" rel="noopener">Gravel Roads Tuscany</a>, del circuito MUT e del Giro delle Regioni Gravel 2027.</p>
                 </div>
             </div>
         </section>
@@ -108,8 +109,8 @@
                 </div>
                 <div class="intro__body">
                     <p>{{ config('event.name') }} è una manifestazione cicloturistica internazionale nata nel 2022 e organizzata da {{ config('event.organizer') }}, l'associazione di Castelnuovo dell'Abate che dal 1990 porta le bici fuori strada in Val d'Orcia.</p>
-                    <p>Non ci sono tratti cronometrati né chip: si pedala per il paesaggio, i ristori con i prodotti del territorio e la compagnia. Le strade restano aperte al traffico, quindi vale il codice della strada.</p>
-                    <p>La {{ config('event.edition_number') }} edizione si svolge il {{ config('event.date_label') }} a {{ config('event.location') }}: il <a class="hyperlink" href="/programma">programma</a> è in via di definizione.</p>
+                    <p>Non ci sono tratti cronometrati né chip: si pedala per il paesaggio e per i ristori con i prodotti del territorio a filiera corta, in luoghi come il Castello di Contignano, il borgo di Monticchiello, Camigliano e Castelnuovo dell'Abate. Le strade restano aperte al traffico, quindi vale il codice della strada.</p>
+                    <p>La {{ config('event.edition_number') }} edizione si svolge il {{ config('event.date_label') }} a {{ config('event.location') }}, con partenza dalla Fortezza: il <a class="hyperlink" href="/programma">programma</a> è in via di definizione.</p>
                     @if ($totalIscritti > 0)
                         <p class="counter"><strong>{{ $totalIscritti }}</strong> iscritti finora</p>
                     @endif

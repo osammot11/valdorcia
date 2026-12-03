@@ -22,11 +22,19 @@
                 </div>
                 <div>
                     <p>Il programma dell'edizione {{ config('event.edition_year') }} è in via di definizione: ritiro dei pacchi gara, partenze ed eventi collaterali saranno pubblicati qui appena confermati dall'organizzazione.</p>
-                    <p>Intanto puoi segnare le date: {{ \Illuminate\Support\Str::lower(config('event.saturday_label')) }} e {{ \Illuminate\Support\Str::lower(config('event.sunday_label')) }} 2027, con partenza da {{ config('event.location') }}. Le iscrizioni online aprono il 10 dicembre 2026: quote e scadenze sono nella pagina <a class="hyperlink" href="/iscrizione">iscrizioni</a>.</p>
+                    <p>Possiamo già anticipare il tema dell'edizione: il vino. Due percorsi su quattro passeranno sulle strade bianche e tra le vigne più belle delle nostre colline, con il Castello Banfi sullo sfondo. L'azienda Banfi aprirà i cancelli ai partecipanti del Saporito per un tratto esclusivo tra i suoi vigneti.</p>
+                    <p>Intanto puoi segnare le date: {{ \Illuminate\Support\Str::lower(config('event.saturday_label')) }} e {{ \Illuminate\Support\Str::lower(config('event.sunday_label')) }} 2027, con partenza dalla Fortezza di {{ config('event.location') }}. Le iscrizioni online aprono il 10 dicembre 2026: quote e scadenze sono nella pagina <a class="hyperlink" href="/iscrizione">iscrizioni</a>.</p>
                     @unless ($registrationOpen)
                         <p class="top-gap"><a class="btn" href="{{ route('iscrizione.ics') }}" download>Promemoria per l'apertura delle iscrizioni</a></p>
                     @endunless
                 </div>
+            </div>
+        </section>
+
+        <section class="photo-pair-section">
+            <div class="inner photo-pair">
+                <img src="/images/home/luci-800.jpg" srcset="/images/home/luci-800.jpg 800w, /images/home/luci.jpg 1600w" sizes="(max-width: 640px) 100vw, 60vw" width="1600" height="1064" alt="Un gruppo di ciclisti con le luci accese sul selciato di un borgo, la sera" loading="lazy">
+                <img src="/images/home/vicolo-800.jpg" srcset="/images/home/vicolo-800.jpg 532w, /images/home/vicolo.jpg 1064w" sizes="(max-width: 640px) 100vw, 30vw" width="1064" height="1600" alt="Un ciclista di notte in un vicolo lastricato, sotto un lampione" loading="lazy">
             </div>
         </section>
     </main>
