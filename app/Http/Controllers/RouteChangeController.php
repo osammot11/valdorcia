@@ -138,16 +138,22 @@ class RouteChangeController extends Controller
     }
 
     /**
-     * Stato di ogni altro percorso per questo biglietto. La differenza si calcola sulle quote
-     * dello scaglione in cui ci si è iscritti (senza la tessera giornaliera).
+     * Stato di ogni altro percorso per questo biglietto.
+     * Stessa quota oggi: cambio gratuito. Quota più alta: si paga la quota di oggi del nuovo percorso
+     * meno quella già versata per il percorso attuale (senza la tessera giornaliera), così chi si è
+     * iscritto in promo non ottiene il percorso più caro al prezzo promo. Quota più bassa: si scrive.
      *
      * @return array<string, array{available: bool, reason: ?string, needs_certificate: bool, difference: float}>
      */
     private function options(Order $order, Ticket $ticket): array
     {
         $routes = config('event.routes');
-        $tier = PriceTier::where('name', $order->discount_code)->first();
-        $currentPrice = $tier?->priceFor($ticket->route_choice);
+        $orderTier = PriceTier::where('name', $order->discount_code)->first();
+        $todayTier = Registration::publicTier();
+        // Senza scaglione aperto oggi (es. tra due scaglioni) restano possibili solo i cambi a pari quota
+        $compareTier = $todayTier ?? $orderTier;
+        $currentToday = $compareTier?->priceFor($ticket->route_choice);
+        $alreadyPaid = $orderTier?->priceFor($ticket->route_choice) ?? $currentToday;
         $remaining = Registration::remainingByRoute();
 
         $options = [];
@@ -156,11 +162,15 @@ class RouteChangeController extends Controller
                 continue;
             }
 
-            $price = $tier?->priceFor($key);
-            $difference = ($currentPrice === null || $price === null) ? 0.0 : round($price - $currentPrice, 2);
+            $priceToday = $compareTier?->priceFor($key);
+            $known = $currentToday !== null && $priceToday !== null;
+            $samePrice = $known && abs($priceToday - $currentToday) < 0.01;
+            $difference = ($known && ! $samePrice) ? round($priceToday - $alreadyPaid, 2) : 0.0;
+
             $reason = match (true) {
-                $currentPrice === null || $price === null => 'contact',
-                $difference < -0.009 => 'cheaper',
+                ! $known => 'contact',
+                $priceToday < $currentToday => 'cheaper',
+                ! $samePrice && (! $todayTier || $difference < 0.01) => 'contact',
                 $remaining[$key] < 1 => 'full',
                 default => null,
             };
@@ -169,7 +179,7 @@ class RouteChangeController extends Controller
                 'available' => $reason === null,
                 'reason' => $reason,
                 'needs_certificate' => RouteChanger::needsNewCertificate($ticket, $key),
-                'difference' => max(0.0, $difference),
+                'difference' => $reason === null ? $difference : 0.0,
             ];
         }
 

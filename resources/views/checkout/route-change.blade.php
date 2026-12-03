@@ -87,7 +87,7 @@
                             <a href="{{ route('checkout.success', ['order_code' => $order->group_code]) }}" class="hyperlink">Torna ai biglietti</a>
                         </div>
 
-                        <p class="confirm__note">La differenza si calcola sulle quote del periodo in cui ti sei iscritto. La quota versata non è rimborsabile: per passare a un percorso con una quota più bassa scrivi a <a class="hyperlink" href="mailto:{{ config('event.email') }}">{{ config('event.email') }}</a> indicando il codice biglietto {{ $ticket->unique_ticket_code }}.</p>
+                        <p class="confirm__note">Per un percorso con la quota più alta paghi la sua quota di oggi meno quella che hai già versato per il percorso attuale (la tessera giornaliera non conta). La quota versata non è rimborsabile: per passare a un percorso con una quota più bassa scrivi a <a class="hyperlink" href="mailto:{{ config('event.email') }}">{{ config('event.email') }}</a> indicando il codice biglietto {{ $ticket->unique_ticket_code }}.</p>
                     </form>
                 @endif
             </div>

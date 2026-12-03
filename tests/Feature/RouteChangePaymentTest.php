@@ -28,7 +28,7 @@ class RouteChangePaymentTest extends TestCase
         config(['services.stripe.webhook_secret' => self::WEBHOOK_SECRET]);
     }
 
-    /** Iscritto al Goloso nello scaglione promo (28 €, Luculliano 75 €), con la tessera giornaliera da 10 €. */
+    /** Iscritto al Goloso nello scaglione promo (28 €), con la tessera giornaliera da 10 €. */
     private function ticket(string $route = 'goloso'): Ticket
     {
         $order = Order::create(['group_code' => 'WFU_RCH', 'total_amount' => 38, 'payment_method' => 'stripe', 'status' => 'paid', 'discount_code' => 'Prezzo agevolato']);
@@ -48,7 +48,7 @@ class RouteChangePaymentTest extends TestCase
     }
 
     /** PayPal finto: crea l'ordine PAYPAL_RCH e alla cattura risponde con l'importo indicato. */
-    private function fakePaypal(string $captured = '47.00'): void
+    private function fakePaypal(string $captured = '52.00'): void
     {
         $client = Mockery::mock(PayPalClient::class);
         $client->shouldReceive('setApiCredentials', 'getAccessToken');
@@ -68,14 +68,30 @@ class RouteChangePaymentTest extends TestCase
         return RouteChange::firstOrFail();
     }
 
-    public function test_the_page_shows_the_difference_on_the_scaglione_of_registration(): void
+    public function test_the_difference_is_today_s_price_of_the_new_route_minus_what_was_paid(): void
     {
         $this->ticket();
 
+        // Marzo, secondo scaglione: Luculliano 80 € - Goloso pagato in promo 28 € (la tessera giornaliera non conta)
         $this->get($this->url())->assertOk()
-            ->assertSee('+ 47,00 € da pagare')   // 75 - 28, la tessera giornaliera non conta
+            ->assertSee('+ 52,00 € da pagare')
             ->assertSee('Stessa quota')
             ->assertSee('Paga la differenza con');
+
+        // Ottobre, ultimi giorni: Luculliano 90 € - 28 €
+        $this->travelTo('2027-10-05 09:00:00');
+        $this->get($this->url())->assertSee('+ 62,00 € da pagare');
+    }
+
+    public function test_without_a_tier_open_today_only_same_price_changes_are_possible(): void
+    {
+        $this->ticket();
+        $this->travelTo('2027-01-31 09:00:00'); // tra la promo e il secondo scaglione
+
+        $this->get($this->url())->assertOk()->assertSee('Per questo cambio scrivici')->assertDontSee('da pagare');
+        $this->post($this->url(), ['route_choice' => 'luculliano', 'payment_method' => 'paypal'])->assertSessionHasErrors('route_choice');
+        $this->post($this->url(), ['route_choice' => 'saporito'])->assertRedirect();
+        $this->assertSame('saporito', Ticket::first()->route_choice);
     }
 
     public function test_a_cheaper_route_still_needs_to_write_to_the_organizers(): void
@@ -96,7 +112,7 @@ class RouteChangePaymentTest extends TestCase
 
         $change = $this->requestLuculliano();
         $this->assertSame('pending', $change->status);
-        $this->assertSame(47.0, $change->amount);
+        $this->assertSame(52.0, $change->amount);
         $this->assertSame('goloso', $ticket->fresh()->route_choice);
         Queue::assertNothingPushed();
     }
@@ -134,15 +150,15 @@ class RouteChangePaymentTest extends TestCase
 
         $ticket->refresh();
         $this->assertSame('luculliano', $ticket->route_choice);
-        $this->assertEquals(85, $ticket->price_paid);
-        $this->assertEquals(85, $ticket->order->total_amount);
+        $this->assertEquals(90, $ticket->price_paid);
+        $this->assertEquals(90, $ticket->order->total_amount);
         $this->assertSame('certificates/WFU_RCH/agonistico.pdf', $ticket->medical_certificate_path); // già agonistico
         $this->assertSame('paid', $change->fresh()->status);
         Queue::assertPushed(SendTicketEmail::class, 1);
 
         // Ritorno ripetuto: niente doppio addebito sul biglietto né email in più
         $this->get("/cambio-percorso/{$change->code}/conferma?token=PAYPAL_RCH")->assertRedirect();
-        $this->assertEquals(85, $ticket->fresh()->price_paid);
+        $this->assertEquals(90, $ticket->fresh()->price_paid);
         Queue::assertPushed(SendTicketEmail::class, 1);
     }
 
