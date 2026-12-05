@@ -40,9 +40,11 @@ class SendTicketEmail implements ShouldQueue
         $start = ! config('event.logistics_confirmed')
             ? 'luogo e orari saranno nel programma, ' . e(url('/programma'))
             : ($route
-            ? e(($isLuculliano ? config('event.saturday_label') . ' ore ' . $route['start'] : config('event.sunday_label') . ' ore ' . $route['start']) . ', ' . config('event.start_place'))
+            ? e(($isLuculliano ? config('event.saturday_label') : config('event.sunday_label')) . ' ore ' . $route['start']
+                . (isset($route['start_note']) ? ' (' . $route['start_note'] . ')' : '') . ', ' . config('event.start_place')
+                . '. Ritiro del pacco gara al ' . config('event.pickup_place') . ', orari nel programma: ' . url('/programma'))
             : '');
-        $button = "<p><a href='{$thankYouLink}' style='padding: 10px 20px; background-color: #a9501f; color: white; text-decoration: none; border-radius: 0; display: inline-block; margin-top: 10px;'>Scarica il biglietto</a></p>";
+        $button = "<p><a href='{$thankYouLink}' style='padding: 10px 20px; background-color: #704214; color: white; text-decoration: none; border-radius: 0; display: inline-block; margin-top: 10px;'>Scarica il biglietto</a></p>";
         $fallback = "<p>Se il pulsante non funziona, copia e incolla nel browser questo link:</p><p>{$thankYouLink}</p>";
 
         // Certificato non ancora caricato: link al portale (poi arriva un promemoria ogni 10 giorni)

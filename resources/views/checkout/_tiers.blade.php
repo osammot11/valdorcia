@@ -19,7 +19,7 @@
         </li>
     @endforeach
     <li>
-        <span>{{ config('event.saturday_label') }} {{ config('event.edition_year') }}, in loco</span>
+        <span>{{ config('event.saturday_label') }} e {{ \Illuminate\Support\Str::lower(config('event.sunday_label')) }} {{ config('event.edition_year') }}, in loco</span>
         <strong>{{ $onsiteRoutes }} {{ $fmt(config('event.onsite_price')) }}</strong>
     </li>
 </ul>

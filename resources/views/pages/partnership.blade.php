@@ -16,7 +16,7 @@
 
         <section>
             <div class="inner">
-                <span class="kicker">Sostenitori dell'edizione {{ $sponsors['edition'] }}</span>
+                <span class="kicker">Sostenitori dell'edizione {{ $sponsors['supporters_edition'] }}</span>
                 <h2>Con il sostegno di</h2>
                 <ul class="logo-grid logo-grid--supporters">
                     @foreach ($sponsors['supporters'] as $item)
@@ -28,25 +28,27 @@
             </div>
         </section>
 
-        <section>
-            <div class="inner">
-                <span class="kicker">Partner dell'edizione {{ $sponsors['edition'] }}</span>
-                <h2>I nostri partner</h2>
-                <ul class="logo-grid">
-                    @foreach ($sponsors['partners'] as $item)
-                        <li class="logo-tile">
-                            @if ($item['url'])
-                                <a href="{{ $item['url'] }}" target="_blank" rel="noopener" title="{{ $item['name'] }}">
+        @foreach (['partners' => ['Partner', 'I nostri partner'], 'media_partners' => ['Media partner', 'Ne parlano con noi']] as $key => [$sectionKicker, $sectionHeading])
+            <section>
+                <div class="inner">
+                    <span class="kicker">{{ $sectionKicker }} dell'edizione {{ $sponsors['edition'] }}</span>
+                    <h2>{{ $sectionHeading }}</h2>
+                    <ul class="logo-grid">
+                        @foreach ($sponsors[$key] as $item)
+                            <li class="logo-tile">
+                                @if ($item['url'])
+                                    <a href="{{ $item['url'] }}" target="_blank" rel="noopener" title="{{ $item['name'] }}">
+                                        <img src="/images/sponsor/{{ $item['logo'] }}" alt="{{ $item['name'] }}" loading="lazy">
+                                    </a>
+                                @else
                                     <img src="/images/sponsor/{{ $item['logo'] }}" alt="{{ $item['name'] }}" loading="lazy">
-                                </a>
-                            @else
-                                <img src="/images/sponsor/{{ $item['logo'] }}" alt="{{ $item['name'] }}" loading="lazy">
-                            @endif
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
-        </section>
+                                @endif
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            </section>
+        @endforeach
 
         <section class="page-band">
             <div class="inner grid-2">

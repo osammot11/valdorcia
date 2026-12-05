@@ -13,8 +13,8 @@
     // Colline della Val d'Orcia con cipressi, nei colori del sito
     $hills = '<svg xmlns="http://www.w3.org/2000/svg" width="595" height="210" viewBox="0 0 595 210">'
         . '<path d="M0 120 C 90 70, 170 80, 250 105 S 420 60, 595 95 L595 210 L0 210 Z" fill="#e8dcc6"/>'
-        . '<path d="M0 150 C 110 110, 210 135, 300 140 S 470 100, 595 130 L595 210 L0 210 Z" fill="#d6a95c" fill-opacity="0.55"/>'
-        . '<path d="M0 178 C 120 150, 260 170, 360 168 S 520 150, 595 162 L595 210 L0 210 Z" fill="#a9501f" fill-opacity="0.85"/>'
+        . '<path d="M0 150 C 110 110, 210 135, 300 140 S 470 100, 595 130 L595 210 L0 210 Z" fill="#ffcd00" fill-opacity="0.55"/>'
+        . '<path d="M0 178 C 120 150, 260 170, 360 168 S 520 150, 595 162 L595 210 L0 210 Z" fill="#704214" fill-opacity="0.85"/>'
         . collect([[392, 104], [404, 100], [416, 98], [428, 97]])->map(fn ($c) => '<ellipse cx="' . $c[0] . '" cy="' . ($c[1] + 14) . '" rx="4" ry="16" fill="#3d4630"/>')->implode('')
         . '</svg>';
     $hillsSrc = 'data:image/svg+xml;base64,' . base64_encode($hills);
@@ -36,14 +36,14 @@
         .top td { vertical-align: middle; }
         .logo { width: 74px; }
         .event-name { font-size: 22px; font-weight: bold; text-transform: uppercase; letter-spacing: .5px; }
-        .event-edition { margin-top: 3px; font-size: 9px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; color: #a9501f; }
+        .event-edition { margin-top: 3px; font-size: 9px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; color: #704214; }
         .event-when { text-align: right; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #5e564a; }
         .event-when strong { display: block; font-size: 13px; letter-spacing: .5px; color: #221e18; }
 
         /* Corpo del biglietto */
         .ticket { margin-top: 26px; background: #fbf8f2; border: 1.5px solid #221e18; }
         .hero { padding: 26px 28px 22px; border-bottom: 1.5px solid #221e18; }
-        .kicker { font-size: 9px; font-weight: bold; letter-spacing: 2.5px; text-transform: uppercase; color: #a9501f; }
+        .kicker { font-size: 9px; font-weight: bold; letter-spacing: 2.5px; text-transform: uppercase; color: #704214; }
         .participant { margin-top: 6px; font-size: 30px; font-weight: bold; line-height: 1.05; text-transform: uppercase; }
         .route-row { margin-top: 22px; }
         .km { width: 170px; font-size: 76px; font-weight: bold; line-height: .85; letter-spacing: -2px; }
@@ -51,7 +51,7 @@
         .route-name { font-size: 22px; font-weight: bold; text-transform: uppercase; }
         .route-meta { margin-top: 5px; font-size: 10px; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase; color: #5e564a; }
         .bar { margin-top: 12px; height: 5px; background: #e8dcc6; }
-        .bar div { height: 5px; background: #a9501f; }
+        .bar div { height: 5px; background: #704214; }
 
         .facts td { width: 33.33%; padding: 14px 18px 14px 28px; border-right: 1px solid #d5c8b0; border-bottom: 1px solid #d5c8b0; }
         .facts td.last { border-right: 0; }
@@ -79,7 +79,7 @@
         /* In punti: la pagina A4 è larga 595pt (595px in DomPDF sono solo 446pt) */
         .hills { position: absolute; left: 0; bottom: 34pt; width: 595pt; height: 210pt; }
         .footer { position: absolute; left: 0; bottom: 10pt; width: 595pt; text-align: center; font-size: 8.5px; line-height: 1.5; letter-spacing: .5px; color: #f3ecdf; }
-        .stripe { position: absolute; left: 0; bottom: 0; width: 595pt; height: 36pt; background: #a9501f; }
+        .stripe { position: absolute; left: 0; bottom: 0; width: 595pt; height: 36pt; background: #704214; }
     </style>
 </head>
 <body>
@@ -122,7 +122,7 @@
                     @if ($confirmed)
                         <td>
                             <div class="label">Partenza</div>
-                            <div class="value">{{ $startDay }}@if ($startTime), ore {{ $startTime }}@endif</div>
+                            <div class="value">{{ $startDay }}@if ($startTime), ore {{ $startTime }}@endif{{ isset($route['start_note']) ? ' (' . $route['start_note'] . ')' : '' }}</div>
                         </td>
                         <td>
                             <div class="label">Luogo di partenza</div>
@@ -130,7 +130,7 @@
                         </td>
                         <td class="last">
                             <div class="label">Ritiro pacco gara</div>
-                            <div class="value">Pro Loco, {{ config('event.location') }}</div>
+                            <div class="value">{{ config('event.pickup_place') }}, {{ config('event.location') }}</div>
                         </td>
                     @else
                         <td>

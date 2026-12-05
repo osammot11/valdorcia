@@ -10,7 +10,7 @@
     <link rel="icon" type="image/png" href="/images/valdorcia-gravel/logo-valdorcia-gravel.png">
     <link rel="apple-touch-icon" href="/images/valdorcia-gravel/logo-valdorcia-gravel.png">
     <link rel="stylesheet" href="/css/controls.css?v=3">
-    <link rel="stylesheet" href="/css/checkout.css?v=11">
+    <link rel="stylesheet" href="/css/checkout.css?v=12">
     <script src="https://js.stripe.com/v3/"></script>
 </head>
 <body class="center-items checkout-body">
@@ -64,7 +64,7 @@
             appearance: {
                 theme: 'stripe',
                 variables: {
-                    colorPrimary: '#a9501f',
+                    colorPrimary: '#704214',
                     colorBackground: '#ffffff',
                     colorText: '#221e18',
                     colorDanger: '#9e2a1d',
@@ -79,8 +79,8 @@
                         fontSize: '16px',
                     },
                     '.Input:focus': {
-                        border: '1px solid #a9501f',
-                        boxShadow: '0 0 0 1px #a9501f',
+                        border: '1px solid #704214',
+                        boxShadow: '0 0 0 1px #704214',
                     },
                     '.Label': {
                         fontSize: '14px',

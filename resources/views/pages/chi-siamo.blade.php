@@ -29,7 +29,7 @@
                 <div>
                     <span class="kicker">Segnaletica permanente</span>
                     <h2>Il Luculliano, tutto l'anno.</h2>
-                    <p>Nel 2026 l'Amministrazione Provinciale di Siena ha deliberato la segnaletica permanente {{ config('event.name') }} lungo il tracciato del Luculliano, che passa anche dal borgo di Campiglia d'Orcia: 160 km pedalabili tutto l'anno.</p>
+                    <p>Nel 2026 l'Amministrazione Provinciale di Siena ha deliberato la segnaletica permanente {{ config('event.name') }} lungo il tracciato del Luculliano, che passa anche dal borgo di Campiglia d'Orcia: 161 km segnalati, pedalabili tutto l'anno.</p>
                 </div>
                 <figure class="signage__photo">
                     <img src="/images/home/cartello-800.jpg" srcset="/images/home/cartello-800.jpg 800w, /images/home/cartello.jpg 1600w" sizes="(max-width: 960px) 100vw, 50vw" width="1600" height="900" alt="Un ciclista con una gravel rosa davanti al cartello stradale marrone &quot;Val d'Orcia gravel&quot;" loading="lazy">

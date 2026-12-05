@@ -96,7 +96,7 @@
                     <p>La nuova sede dell'edizione {{ config('event.edition_year') }} sarà {{ config('event.location') }}, il {{ config('event.date_label') }}. Tutti i percorsi saranno rinnovati e, dopo il grande successo, torna il Luculliano: un viaggio di due giorni in pieno spirito gravel e bikepacking, ampliato a {{ $routes['luculliano']['limit'] }} iscritti, con il campo base confermato a Radicofani.</p>
                     <p>La grande novità è il nuovo tracciato esclusivo Saporito – Banfi: {{ $routes['saporito']['km'] }} km sulle strade bianche più panoramiche, tra i vigneti del Brunello di Montalcino. Molte sono le strade della storica Granfondo del Brunello, che portava a Montalcino i più famosi biker italiani.</p>
                     <p>Le iscrizioni online aprono il 10 dicembre 2026 a prezzo agevolato: 28 € per Frugale, Saporito e Goloso, 75 € per il Luculliano. Tutte le quote sono nella pagina <a class="hyperlink" href="/iscrizione">iscrizioni</a>.</p>
-                    <p>La {{ config('event.name') }} fa parte del circuito <a class="hyperlink" href="https://gravelroadstuscany.it/" target="_blank" rel="noopener">Gravel Roads Tuscany</a>, del circuito MUT e del Giro delle Regioni Gravel 2027.</p>
+                    <p>La {{ config('event.name') }} fa parte del circuito <a class="hyperlink" href="https://gravelroadstuscany.it/" target="_blank" rel="noopener">Gravel Roads Tuscany</a>, del <a class="hyperlink" href="mailto:mutmarcheumbriatoscana@gmail.com">circuito MUT</a> e del <a class="hyperlink" href="https://www.ciclocircuiti.it/new/gravel/index.html" target="_blank" rel="noopener">Giro delle Regioni Gravel 2027</a>.</p>
                 </div>
             </div>
         </section>
@@ -262,7 +262,7 @@
             <a href="/iscrizione" class="btn btn-light">{{ $registrationOpen ? 'Iscriviti ora' : 'Quote e apertura iscrizioni' }}</a>
 
             <svg viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 70 C200 30 380 40 560 72 S900 110 1080 70 S1330 40 1440 56 V140 H0Z" fill="#d6a95c" opacity=".55"/>
+                <path d="M0 70 C200 30 380 40 560 72 S900 110 1080 70 S1330 40 1440 56 V140 H0Z" fill="#ffcd00" opacity=".55"/>
                 <path d="M0 104 C220 80 420 84 620 102 S1000 124 1200 102 S1380 90 1440 96 V140 H0Z" fill="#2a3122"/>
             </svg>
         </section>

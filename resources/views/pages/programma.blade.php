@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
-{{-- Programma 2027 in via di definizione (richiesta di Federico, 3/11/2026). Il programma 2026 è nel commit 55ee0bc. --}}
+{{-- Programma 2027: partenze, segreteria e parcheggi dalla mail di Federico del 4/12/2026 (config/event.php). Il programma 2026 è nel commit 55ee0bc. --}}
+
+@php($routes = config('event.routes'))
 
 @section('content')
     <main>
@@ -17,16 +19,39 @@
         <section>
             <div class="inner grid-2">
                 <div>
-                    <span class="kicker">In via di definizione</span>
-                    <h2>Orari e appuntamenti in arrivo.</h2>
+                    <span class="kicker">Partenze</span>
+                    <h2>Tutti dalla Fortezza di {{ config('event.location') }}.</h2>
                 </div>
                 <div>
-                    <p>Il programma dell'edizione {{ config('event.edition_year') }} è in via di definizione: ritiro dei pacchi gara, partenze ed eventi collaterali saranno pubblicati qui appena confermati dall'organizzazione.</p>
+                    <ul class="schedule">
+                        <li><strong>{{ config('event.saturday_label') }}</strong> <span>{{ $routes['luculliano']['name'] }}: ore {{ $routes['luculliano']['start'] }}, {{ $routes['luculliano']['start_note'] }}. Domenica si riparte da Radicofani alle 7:00.</span></li>
+                        @foreach (['goloso', 'saporito', 'frugale'] as $key)
+                            <li><strong>{{ config('event.sunday_label') }}</strong> <span>{{ $routes[$key]['name'] }}: ore {{ $routes[$key]['start'] }}</span></li>
+                        @endforeach
+                    </ul>
                     <p>Possiamo già anticipare il tema dell'edizione: il vino. Due percorsi su quattro passeranno sulle strade bianche e tra le vigne più belle delle nostre colline, con il Castello Banfi sullo sfondo. L'azienda Banfi aprirà i cancelli ai partecipanti del Saporito per un tratto esclusivo tra i suoi vigneti.</p>
-                    <p>Intanto puoi segnare le date: {{ \Illuminate\Support\Str::lower(config('event.saturday_label')) }} e {{ \Illuminate\Support\Str::lower(config('event.sunday_label')) }} 2027, con partenza dalla Fortezza di {{ config('event.location') }}. Le iscrizioni online aprono il 10 dicembre 2026: quote e scadenze sono nella pagina <a class="hyperlink" href="/iscrizione">iscrizioni</a>.</p>
+                    <p>Le iscrizioni online aprono il 10 dicembre 2026: quote e scadenze sono nella pagina <a class="hyperlink" href="/iscrizione">iscrizioni</a>.</p>
                     @unless ($registrationOpen)
                         <p class="top-gap"><a class="btn" href="{{ route('iscrizione.ics') }}" download>Promemoria per l'apertura delle iscrizioni</a></p>
                     @endunless
+                </div>
+            </div>
+        </section>
+
+        <section class="page-band" id="segreteria">
+            <div class="inner grid-2">
+                <div>
+                    <span class="kicker">Segreteria e pacchi gara</span>
+                    <h2>{{ config('event.pickup_place') }}, {{ config('event.location') }}.</h2>
+                </div>
+                <div>
+                    <p>Il pacco gara si ritira alla segreteria del {{ config('event.pickup_place') }}, mostrando il biglietto sul telefono o stampato. La segreteria è aperta:</p>
+                    <ul class="schedule">
+                        @foreach (config('event.office_hours') as $slot)
+                            <li><strong>{{ $slot['day'] }}</strong> <span>{{ $slot['hours'] }}@if ($slot['note']) · {{ $slot['note'] }}@endif</span></li>
+                        @endforeach
+                    </ul>
+                    <p>{{ config('event.parking') }} Gli eventi collaterali saranno pubblicati qui appena confermati.</p>
                 </div>
             </div>
         </section>

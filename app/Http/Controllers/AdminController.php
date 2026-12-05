@@ -84,7 +84,7 @@ class AdminController extends Controller
                 'CODICE BIGLIETTO', 'GRUPPO ORDINE', 'NOME', 'COGNOME', 'EMAIL', 'TELEFONO', 
                 'DATA NASCITA', 'LUOGO NASCITA', 'NAZIONALITA', 'CODICE FISCALE', 
                 'INDIRIZZO', 'CITTA', 'CAP', 'PROVINCIA', 'REGIONE', 'PAESE', 
-                'PERCORSO', 'TESSERA', 'NUMERO TESSERA', 'TESSERA GIORNALIERA', 'CERTIFICATO MEDICO', 'CELIACO',
+                'PERCORSO', 'TESSERA', 'NUMERO TESSERA', 'TESSERA GIORNALIERA', 'CERTIFICATO MEDICO', 'CELIACO', 'NEWSLETTER',
                 'ASSOCIAZIONE SPORTIVA', 'NOME ASSOCIAZIONE', 'SCAGLIONE',
                 'METODO PAGAMENTO', 'IMPORTO PAGATO', 'TAG 1', 'TAG 2', 
                 'DATA ISCRIZIONE', 'ORA ISCRIZIONE'
@@ -119,6 +119,7 @@ class AdminController extends Controller
                     $ticket->day_card ? 'SI' : 'NO',
                     $ticket->medical_certificate_path ? 'CARICATO' : 'MANCANTE',
                     $ticket->celiac ? 'SI' : 'NO',
+                    $ticket->marketing_consent ? 'SI' : 'NO',
                     $isAssoc,
                     $assocName,
                     $discountLabel,

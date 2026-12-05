@@ -48,7 +48,7 @@ class SendTicketEmailTest extends TestCase
         $ticket = $this->ticket();
 
         $pdf = view('pdf.ticket', ['ticket' => $ticket->load('order')])->render();
-        $this->assertStringNotContainsString('Pro Loco', $pdf);
+        $this->assertStringNotContainsString('Teatro degli Astrusi', $pdf);
         $this->assertStringContainsString('Luogo e orari nel programma', $pdf);
         $this->assertStringNotContainsString('dislivello', $pdf);
 
@@ -57,7 +57,20 @@ class SendTicketEmailTest extends TestCase
             && ! str_contains($r['htmlContent'], ' ore 8:00'));
 
         config(['event.logistics_confirmed' => true]);
-        $this->assertStringContainsString('Pro Loco', view('pdf.ticket', ['ticket' => $ticket])->render());
+        $pdf = view('pdf.ticket', ['ticket' => $ticket])->render();
+        $this->assertStringContainsString('Teatro degli Astrusi', $pdf);
+        $this->assertStringContainsString('Fortezza di Montalcino', $pdf);
+    }
+
+    public function test_confirmed_logistics_show_start_time_place_and_pickup_in_the_email(): void
+    {
+        Http::fake(['api.brevo.com/*' => Http::response(['messageId' => '1'], 201)]);
+        $ticket = $this->ticket();
+        $ticket->update(['route_choice' => 'luculliano']);
+
+        (new SendTicketEmail($ticket->fresh(), 'goloso'))->handle();
+        Http::assertSent(fn (Request $r) => str_contains($r['htmlContent'], 'ore 9:30-10:00 (partenza libera), Fortezza di Montalcino')
+            && str_contains($r['htmlContent'], 'Teatro degli Astrusi'));
     }
 
     public function test_a_brevo_error_makes_the_job_fail_and_is_logged(): void

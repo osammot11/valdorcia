@@ -40,7 +40,7 @@
     <link rel="icon" type="image/png" href="/images/valdorcia-gravel/logo-valdorcia-gravel.png">
     <link rel="apple-touch-icon" href="/images/valdorcia-gravel/logo-valdorcia-gravel.png">
     <link rel="stylesheet" href="/css/controls.css?v=3">
-    <link rel="stylesheet" href="/css/checkout.css?v=11">
+    <link rel="stylesheet" href="/css/checkout.css?v=12">
 </head>
 <body class="center-items checkout-body">
 
@@ -69,7 +69,7 @@
                         <p class="closed-route"><span>{{ $chosen['name'] }} · {{ $chosen['km'] }} km</span>@if ($chosenPrice !== null)<strong>{{ $euro($chosenPrice) }} dal {{ $opening }}</strong>@endif</p>
                     @endif
 
-                    <p><strong>La {{ config('event.edition_number') }} edizione partirà da {{ config('event.location') }}!</strong> La {{ config('event.name') }} fa parte del circuito <a class="hyperlink" href="https://gravelroadstuscany.it/" target="_blank" rel="noopener">Gravel Roads Tuscany</a> e del circuito MUT.</p>
+                    <p><strong>La {{ config('event.edition_number') }} edizione partirà da {{ config('event.location') }}!</strong> La {{ config('event.name') }} fa parte del circuito <a class="hyperlink" href="https://gravelroadstuscany.it/" target="_blank" rel="noopener">Gravel Roads Tuscany</a>, del <a class="hyperlink" href="mailto:mutmarcheumbriatoscana@gmail.com">circuito MUT</a> e del <a class="hyperlink" href="https://www.ciclocircuiti.it/new/gravel/index.html" target="_blank" rel="noopener">Giro delle Regioni Gravel 2027</a>.</p>
 
                     <div class="closed-actions">
                         <a class="btn" href="{{ route('iscrizione.ics') }}" download>Aggiungi al calendario</a>
@@ -77,7 +77,7 @@
                     </div>
                 @else
                     <h2 class="closed-title">Iscrizioni online chiuse</h2>
-                    <p>Le iscrizioni online per questa edizione sono chiuse. Sabato {{ \Illuminate\Support\Str::after(config('event.saturday_label'), 'Sabato ') }} ci si può ancora iscrivere in loco a {{ $euro(config('event.onsite_price')) }}, solo per Frugale, Saporito e Goloso.</p>
+                    <p>Le iscrizioni online per questa edizione sono chiuse. Sabato 16 e domenica 17 ottobre ci si può ancora iscrivere in loco al {{ config('event.pickup_place') }} a {{ $euro(config('event.onsite_price')) }}, solo per Frugale, Saporito e Goloso.</p>
                 @endif
                 <p class="closed-back"><a href="/" class="hyperlink">Torna al sito</a></p>
             </div>

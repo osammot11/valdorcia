@@ -6,8 +6,8 @@
         [
             'name' => config('event.location'),
             'role' => 'Partenza',
-            'text' => "La VI edizione parte da Montalcino. Luogo esatto di partenza, ritiro dei pacchi gara e iscrizioni in loco sono in via di definizione.",
-            'query' => config('event.location'),
+            'text' => "Tutti i percorsi partono dalla " . config('event.start_place') . ". Pacchi gara, segreteria e iscrizioni in loco al " . config('event.pickup_place') . ".",
+            'query' => config('event.start_place'),
         ],
         [
             'name' => 'Radicofani',
@@ -45,11 +45,12 @@
             <div class="inner grid-2">
                 <div>
                     <span class="kicker">Informazioni</span>
-                    <h2>Parcheggi e pernottamento.</h2>
+                    <h2>Parcheggi e indicazioni.</h2>
                 </div>
                 <div>
-                    <p>Per parcheggi e indicazioni stradali scrivi a <a class="hyperlink" href="mailto:{{ config('event.email') }}">{{ config('event.email') }}</a> o chiama {{ config('event.phone_contact') }} al <a class="hyperlink" href="tel:{{ str_replace(' ', '', config('event.phone')) }}">{{ config('event.phone') }}</a>.</p>
-                    <p>Indicazioni su parcheggi, pernottamento e cene convenzionate saranno pubblicate con il <a class="hyperlink" href="/programma">programma</a>.</p>
+                    <p>{{ config('event.parking') }} Il Luculliano la sera del sabato si ferma al campo base di Radicofani e la domenica torna a {{ config('event.location') }}.</p>
+                    <p>Per indicazioni stradali scrivi a <a class="hyperlink" href="mailto:{{ config('event.email') }}">{{ config('event.email') }}</a> o chiama {{ config('event.phone_contact') }} al <a class="hyperlink" href="tel:{{ str_replace(' ', '', config('event.phone')) }}">{{ config('event.phone') }}</a>.</p>
+                    <p>Orari della segreteria nel <a class="hyperlink" href="/programma#segreteria">programma</a>; per dormire e mangiare ci sono le Pro Loco nei <a class="hyperlink" href="/contattaci">contatti</a>.</p>
                 </div>
             </div>
         </section>

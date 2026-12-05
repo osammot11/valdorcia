@@ -40,7 +40,7 @@ class SendCertificateReminder implements ShouldQueue
             <h2>Ciao {$name}, manca il certificato medico</h2>
             <p>Per partecipare alla {$event} con il percorso <strong>" . e($route['name'] ?? $ticket->route_choice) . "</strong> serve {$type}.</p>
             <p>Non l'abbiamo ancora ricevuto: caricalo da questa pagina, bastano un PDF o una foto.</p>
-            <p><a href='{$url}' style='padding: 10px 20px; background-color: #a9501f; color: white; text-decoration: none; display: inline-block;'>Carica il certificato</a></p>
+            <p><a href='{$url}' style='padding: 10px 20px; background-color: #704214; color: white; text-decoration: none; display: inline-block;'>Carica il certificato</a></p>
             <p>Se il pulsante non funziona, copia e incolla nel browser questo link:<br>{$url}</p>
             <p>Finché il certificato manca ti mandiamo questo promemoria ogni 10 giorni. Il codice del tuo biglietto è <strong>" . e($ticket->unique_ticket_code) . "</strong>.</p>
             <p>Per domande scrivi a " . e(config('event.email')) . ".</p>

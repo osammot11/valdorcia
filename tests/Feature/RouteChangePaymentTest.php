@@ -86,12 +86,21 @@ class RouteChangePaymentTest extends TestCase
     public function test_without_a_tier_open_today_only_same_price_changes_are_possible(): void
     {
         $this->ticket();
-        $this->travelTo('2027-01-31 09:00:00'); // tra la promo e il secondo scaglione
+        $this->travelTo('2026-12-05 09:00:00'); // prima dell'apertura del 10 dicembre: nessuno scaglione aperto
 
         $this->get($this->url())->assertOk()->assertSee('Per questo cambio scrivici')->assertDontSee('da pagare');
         $this->post($this->url(), ['route_choice' => 'luculliano', 'payment_method' => 'paypal'])->assertSessionHasErrors('route_choice');
         $this->post($this->url(), ['route_choice' => 'saporito'])->assertRedirect();
         $this->assertSame('saporito', Ticket::first()->route_choice);
+    }
+
+    public function test_the_promo_lasts_until_january_31(): void
+    {
+        $this->travelTo('2027-01-31 09:00:00');
+        $this->assertSame('Prezzo agevolato', Registration::publicTier()?->name);
+
+        $this->travelTo('2027-02-01 09:00:00');
+        $this->assertSame('Secondo scaglione', Registration::publicTier()?->name);
     }
 
     public function test_a_cheaper_route_still_needs_to_write_to_the_organizers(): void

@@ -50,6 +50,7 @@ class CheckoutController extends Controller
             // Facoltativo: chi non lo carica ora lo fa dal portale del biglietto (promemoria ogni 10 giorni)
             'tickets.*.medical_certificate' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120',
             'tickets.*.celiac' => 'required|boolean',
+            'tickets.*.marketing_consent' => 'sometimes|boolean', // facoltativo, separato dal regolamento (GDPR)
         ], [
             'truthful_declaration.accepted' => 'Devi dichiarare che i documenti caricati sono veritieri.',
             'tickets.*.membership_number.required' => 'Indica il numero di tessera, oppure scegli la tessera giornaliera.',

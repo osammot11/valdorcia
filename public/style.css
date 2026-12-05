@@ -12,10 +12,11 @@
   --ink-soft: #5e564a;
   --line: #d5c8b0;
 
-  --clay: #a9501f;          /* testo, link, bottoni: contrasto AA su carta e con testo bianco */
-  --clay-dark: #8a3f16;
-  --clay-bright: #c8642d;   /* solo decorativo */
-  --ochre: #d6a95c;
+  /* Colori di riferimento del marchio (Federico, 4/12/2026): marrone #704214 e giallo oro #FFCD00 */
+  --clay: #704214;          /* marrone: testo, link, bottoni; contrasto AA su carta e con testo bianco */
+  --clay-dark: #553110;
+  --clay-bright: #b8860b;   /* solo decorativo (contorno del focus) */
+  --ochre: #ffcd00;         /* giallo oro: solo su fondi scuri o decorativo, mai testo su carta */
   --olive: #8c8a4f;
   --cypress: #3d4630;
   --cypress-dark: #2a3122;
@@ -809,3 +810,9 @@ section { padding: clamp(64px, 9vw, 120px) var(--gutter); }
 @media (max-width: 640px) {
   .photo-pair { grid-template-columns: 1fr; }
 }
+
+/* Elenco orari (Programma: partenze e segreteria) */
+.schedule { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid var(--line); }
+.schedule li { display: grid; grid-template-columns: 170px 1fr; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.schedule strong { font-weight: 700; }
+@media (max-width: 640px) { .schedule li { grid-template-columns: 1fr; } }

@@ -179,4 +179,10 @@
             <input type="checkbox" name="tickets[{{ $i }}][celiac]" value="1" @checked($v('celiac') === '1')> <span>Ai ristori mi servono alimenti senza glutine</span>
         </label>
     </div>
+    <div class="top-margin-mid">
+        <label>
+            <input type="hidden" name="tickets[{{ $i }}][marketing_consent]" value="0">
+            <input type="checkbox" name="tickets[{{ $i }}][marketing_consent]" value="1" @checked($v('marketing_consent') === '1')> <span>Voglio ricevere la newsletter e le comunicazioni sulle prossime manifestazioni dell'organizzatore (facoltativo, posso revocarlo quando voglio)</span>
+        </label>
+    </div>
 </div>
